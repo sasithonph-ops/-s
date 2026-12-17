@@ -1,0 +1,2232 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ปฏิบัติการสายลับมุมฉาก ป.5 (Mission 90°) - สื่อการสอนแสนสนุก</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Prompt สำหรับภาษาไทยที่คมชัด น่ารัก อ่านง่ายสำหรับเด็ก ป.5 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ตั้งค่าฟอนต์และพื้นหลังโทนพาสเทลสดใสสำหรับเด็กประถมศึกษาปีที่ 5 */
+    body {
+      font-family: 'Prompt', sans-serif;
+      background-color: #f0f9ff;
+      background-image:
+        radial-gradient(circle at 10% 15%, rgba(125, 211, 252, 0.45) 0%, transparent 40%),
+        radial-gradient(circle at 90% 15%, rgba(253, 224, 71, 0.38) 0%, transparent 40%),
+        radial-gradient(circle at 85% 88%, rgba(249, 168, 212, 0.35) 0%, transparent 42%),
+        radial-gradient(circle at 15% 88%, rgba(110, 231, 183, 0.35) 0%, transparent 42%),
+        radial-gradient(#bae6fd 1.2px, transparent 1.2px);
+      background-size: 100% 100%, 100% 100%, 100% 100%, 100% 100%, 24px 24px;
+      color: #1e293b;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    /* กระดาษกราฟบัตรภารกิจฝั่งซ้ายโทนขาวครีมน่ารัก */
+    .mission-paper {
+      background-color: #ffffff;
+      background-image:
+        linear-gradient(to right, rgba(56, 189, 248, 0.16) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(56, 189, 248, 0.16) 1px, transparent 1px);
+      background-size: 20px 20px;
+      box-shadow: 0 10px 25px -5px rgba(14, 165, 233, 0.18), inset 0 0 0 2px #bae6fd;
+    }
+
+    /* ปุ่มสไตล์เกมน่ารักมีมิติ */
+    .game-btn {
+      transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.15s ease;
+    }
+    .game-btn:hover:not(:disabled) {
+      transform: translateY(-1.5px);
+    }
+    .game-btn:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+
+    /* ป้องกันหน้าจอเลื่อนขณะลากไม้ฉากบนจอสัมผัส */
+    .touch-none-area {
+      touch-action: none;
+    }
+
+    /* เอฟเฟกต์เรืองแสงตรงมุมฉากของไม้ฉาก */
+    @keyframes cornerPulse {
+      0%, 100% { filter: drop-shadow(0 0 3px rgba(244, 63, 94, 0.65)); }
+      50% { filter: drop-shadow(0 0 9px rgba(244, 63, 94, 0.95)); }
+    }
+    .corner-glow {
+      animation: cornerPulse 1.8s infinite ease-in-out;
+    }
+
+    /* สัญลักษณ์ทางคณิตศาสตร์เหนือชื่อจุด (เส้นตรง รังสี ส่วนของเส้นตรง) */
+    .geo-symbol {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      line-height: 1.05;
+      vertical-align: middle;
+      margin: 0 2px;
+      font-weight: 800;
+    }
+    .geo-symbol svg {
+      display: block;
+      margin-bottom: 1px;
+    }
+
+    /* Scrollbar ขนาดเล็กโทนพาสเทล */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #e0f2fe;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #7dd3fc;
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="min-h-screen lg:h-screen lg:overflow-hidden flex flex-col">
+
+  <!-- ==================== 1. แถบหัวข้อและตัวเลือกบัตรภารกิจ (TOP BAR) ==================== -->
+  <header class="bg-white/95 backdrop-blur-md border-b-2 border-sky-200 px-3 sm:px-5 py-2 shrink-0 z-30 shadow-sm">
+    <div class="max-w-[1440px] mx-auto flex flex-wrap items-center justify-between gap-2">
+      <!-- ชื่อสื่อการสอน -->
+      <div class="flex items-center gap-2.5">
+        <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-amber-300 via-orange-400 to-pink-400 flex items-center justify-center shadow-md text-white font-extrabold">
+          <svg class="w-6 h-6" viewBox="0 0 32 32" fill="none">
+            <path d="M6 26V6L26 26H6Z" fill="#ffffff" fill-opacity="0.35" stroke="#ffffff" stroke-width="2.6" stroke-linejoin="round"/>
+            <path d="M6 19H13V26" stroke="#be123c" stroke-width="2.6"/>
+          </svg>
+        </div>
+        <div>
+          <h1 class="text-sm sm:text-lg font-extrabold text-slate-800 leading-tight flex items-center gap-2">
+            ปฏิบัติการสายลับมุมฉาก
+            <span class="hidden md:inline-block text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-gradient-to-r from-pink-100 to-amber-100 text-pink-700 border border-pink-300">
+              ชั้น ป.5 • MISSION 90°
+            </span>
+          </h1>
+          <p class="text-[11px] text-slate-500 hidden sm:block">
+            สื่อการสอนเรื่อง เส้นตั้งฉาก (เส้นตรง • รังสี • ส่วนของเส้นตรง) | ฝึกทักษะ (P) & ความรู้ (K)
+          </p>
+        </div>
+      </div>
+
+      <!-- แถบเลือกประเภทบัตรภารกิจ -->
+      <div class="flex items-center gap-1.5 flex-wrap" id="category-tabs">
+        <!-- สร้างด้วย JS -->
+      </div>
+
+      <!-- แถบคะแนนรวมและปุ่มควบคุม -->
+      <div class="flex items-center gap-2 relative">
+        <div class="px-3 py-1 rounded-2xl bg-gradient-to-r from-sky-50 to-purple-50 border-2 border-sky-200 text-xs flex items-center gap-2 shadow-xs">
+          <span class="text-purple-700 font-extrabold" title="คะแนนทักษะการใช้ไม้ฉาก (P)">🛠️ P: <span id="score-p">0</span>/<span id="total-p">18</span></span>
+          <span class="text-sky-300">|</span>
+          <span class="text-sky-700 font-extrabold" title="คะแนนความรู้และสัญลักษณ์ (K)">🧠 K: <span id="score-k">0</span>/<span id="total-k">18</span></span>
+        </div>
+
+        <button id="btn-sound" onclick="toggleSound()" class="game-btn px-2.5 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 border-2 border-amber-200 text-xs" title="เปิด/ปิดเสียง">
+          🔊
+        </button>
+
+        <button onclick="openResetConfirm()" class="game-btn px-2.5 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 border-2 border-rose-200 text-rose-700 text-xs font-bold" title="เริ่มใหม่ทั้งหมด">
+          🔄 รีเซ็ต
+        </button>
+      </div>
+    </div>
+
+    <!-- แถบยืนยันการรีเซ็ตแบบ Inline (ไม่ใช้ confirm/alert) -->
+    <div id="reset-confirm-bar" class="hidden max-w-[1440px] mx-auto mt-2 px-3 py-2 rounded-2xl bg-rose-50 border-2 border-rose-300 flex flex-wrap items-center justify-between gap-2 text-xs">
+      <span class="font-bold text-rose-800">⚠️ ต้องการล้างคะแนน P และ K ทั้งหมดเพื่อเริ่มปฏิบัติการใหม่ใช่หรือไม่?</span>
+      <div class="flex items-center gap-2">
+        <button onclick="confirmResetProgress()" class="game-btn px-3 py-1 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-extrabold">ยืนยันรีเซ็ต</button>
+        <button onclick="closeResetConfirm()" class="game-btn px-3 py-1 rounded-xl bg-white hover:bg-slate-100 border border-rose-200 text-slate-700 font-bold">ยกเลิก</button>
+      </div>
+    </div>
+
+    <!-- แถบเลือกข้อภารกิจย่อย -->
+    <div class="max-w-[1440px] mx-auto mt-2 pt-1.5 border-t border-sky-100 flex items-center gap-1.5 overflow-x-auto pb-0.5" id="card-selector-bar">
+      <!-- สร้างด้วย JS -->
+    </div>
+  </header>
+
+  <!-- ==================== 2. พื้นที่หลักแบ่งซ้าย-ขวา (SPLIT-SCREEN WORKSPACE) ==================== -->
+  <main class="flex-1 max-w-[1440px] w-full mx-auto px-3 sm:px-5 py-2.5 lg:overflow-hidden">
+    <div class="h-full grid grid-cols-1 lg:grid-cols-12 gap-3.5 items-stretch">
+
+      <!-- ==================== ฝั่งซ้าย: ทักษะการใช้ไม้ฉากสามเหลี่ยมและโพรแทรกเตอร์ (P) ==================== -->
+      <section class="lg:col-span-7 bg-white/95 border-2 border-sky-200 rounded-3xl p-3 flex flex-col justify-between shadow-lg">
+        <!-- หัวข้อฝั่งซ้าย + ปุ่มเลือกเครื่องมือ + ปุ่มเปิดเส้นมุมฉาก 90° สำหรับครู -->
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2 shrink-0">
+          <div class="flex items-center gap-2 flex-wrap">
+            <span class="px-2.5 py-1 rounded-xl bg-purple-100 border border-purple-300 text-purple-800 text-xs font-extrabold">
+              🛠️ ทักษะวัดมุม (P)
+            </span>
+            <!-- ปุ่มสลับเลือกใช้ ไม้ฉาก หรือ โพรแทรกเตอร์ -->
+            <div class="inline-flex items-center p-0.5 rounded-xl bg-sky-100/90 border border-sky-200" id="tool-switcher">
+              <button type="button" id="btn-tool-setsquare" onclick="setActiveTool('setSquare')"
+                      class="game-btn px-2.5 py-1 rounded-lg text-xs font-extrabold flex items-center gap-1 bg-amber-400 text-slate-900 shadow-xs">
+                <span>📐</span><span>ไม้ฉาก</span>
+              </button>
+              <button type="button" id="btn-tool-protractor" onclick="setActiveTool('protractor')"
+                      class="game-btn px-2.5 py-1 rounded-lg text-xs font-extrabold flex items-center gap-1 text-sky-800 hover:bg-sky-200/60">
+                <span>🧭</span><span>โพรแทรกเตอร์</span>
+              </button>
+            </div>
+            <span id="left-card-subtitle" class="text-xs sm:text-sm font-extrabold text-slate-700">
+              <!-- ชื่อคู่เส้น -->
+            </span>
+          </div>
+
+          <button id="btn-toggle-overlay" onclick="toggleReferenceOverlay()"
+                  class="game-btn px-3 py-1 rounded-xl border-2 text-xs font-extrabold flex items-center gap-1.5 bg-amber-50 border-amber-300 text-amber-800 hover:bg-amber-100">
+            <span>👁️</span>
+            <span id="overlay-btn-text">เปิดเส้นมุมฉาก 90° (ครู)</span>
+          </button>
+        </div>
+
+        <!-- กระดาษกราฟบัตรภารกิจฝั่งซ้าย + ไม้ฉากหรือโพรแทรกเตอร์ที่ลากและหมุนได้ -->
+        <div class="flex-1 min-h-[300px] flex items-center justify-center">
+          <div id="set-square-stage" class="w-full max-w-[700px] mx-auto"></div>
+        </div>
+
+        <!-- แถบควบคุมการหมุนและวางเครื่องมือด้านล่างฝั่งซ้าย -->
+        <div class="mt-2 pt-2 border-t border-sky-100 flex flex-wrap items-center justify-between gap-2 text-xs shrink-0">
+          <div class="flex items-center gap-1 flex-wrap">
+            <span id="rotate-tool-label" class="text-slate-600 font-bold mr-1">หมุนไม้ฉาก:</span>
+            <button type="button" onclick="rotateRulerBy(-15)" class="game-btn px-2.5 py-1 rounded-xl bg-sky-50 hover:bg-sky-100 border border-sky-200 text-sky-800 font-extrabold">-15°</button>
+            <button type="button" onclick="rotateRulerBy(-1)" class="game-btn px-2.5 py-1 rounded-xl bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 text-indigo-700 font-extrabold">-1°</button>
+            <button type="button" onclick="rotateRulerBy(1)" class="game-btn px-2.5 py-1 rounded-xl bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 text-indigo-700 font-extrabold">+1°</button>
+            <button type="button" onclick="rotateRulerBy(15)" class="game-btn px-2.5 py-1 rounded-xl bg-sky-50 hover:bg-sky-100 border border-sky-200 text-sky-800 font-extrabold">+15°</button>
+            <span id="ruler-angle-readout" class="ml-1 px-2 py-0.5 rounded-lg bg-slate-100 text-slate-600 font-bold text-[11px]">0°</span>
+          </div>
+
+          <div class="flex items-center gap-1.5 flex-wrap" id="snap-controls-area">
+            <!-- ปุ่มวางมุมฉากสร้างด้วย JS ตามประเภทภาพ -->
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== ฝั่งขวา: ความรู้ความเข้าใจ (K) เหตุผล & สัญลักษณ์ ==================== -->
+      <section class="lg:col-span-5 bg-white/95 border-2 border-amber-200 rounded-3xl p-3.5 sm:p-4 flex flex-col justify-between shadow-lg lg:overflow-y-auto">
+        <div id="right-panel-content" class="space-y-3">
+          <!-- เนื้อหาฝั่งขวาถูกเรนเดอร์ด้วย JS -->
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- ==================== กล่องข้อความแจ้งเตือน (TOAST) ==================== -->
+  <div id="toast-box" class="fixed bottom-4 left-4 z-50 pointer-events-none transition-all duration-300 opacity-0 translate-y-3">
+    <div id="toast-content" class="px-4 py-2.5 rounded-2xl shadow-xl border-2 font-bold text-xs sm:text-sm flex items-center gap-2 bg-white text-slate-800 border-sky-300">
+    </div>
+  </div>
+
+  <script>
+    /* ============================================================================
+       1. ระบบเสียงสังเคราะห์ (Web Audio API - ไม่ใช้ไฟล์ภายนอก)
+       ============================================================================ */
+    let soundEnabled = true;
+    let audioCtx = null;
+
+    function playSound(type) {
+      if (!soundEnabled) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        const now = audioCtx.currentTime;
+
+        if (type === 'click') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(540, now);
+          osc.frequency.exponentialRampToValueAtTime(720, now + 0.05);
+          gain.gain.setValueAtTime(0.07, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.06);
+          osc.start(now);
+          osc.stop(now + 0.06);
+        } else if (type === 'snap') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(880, now);
+          gain.gain.setValueAtTime(0.06, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.04);
+          osc.start(now);
+          osc.stop(now + 0.04);
+        } else if (type === 'success') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(523.25, now);
+          osc.frequency.setValueAtTime(659.25, now + 0.09);
+          osc.frequency.setValueAtTime(783.99, now + 0.18);
+          gain.gain.setValueAtTime(0.11, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.36);
+          osc.start(now);
+          osc.stop(now + 0.36);
+        } else if (type === 'wrong') {
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(240, now);
+          osc.frequency.linearRampToValueAtTime(190, now + 0.18);
+          gain.gain.setValueAtTime(0.09, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.2);
+          osc.start(now);
+          osc.stop(now + 0.2);
+        }
+      } catch (e) {}
+    }
+
+    function toggleSound() {
+      soundEnabled = !soundEnabled;
+      document.getElementById('btn-sound').textContent = soundEnabled ? '🔊' : '🔇';
+      showToast(soundEnabled ? 'เปิดเสียงประกอบน่ารักแล้ว' : 'ปิดเสียงประกอบแล้ว', 'info');
+    }
+
+    let toastTimer = null;
+    function showToast(msg, variant = 'info') {
+      const box = document.getElementById('toast-box');
+      const content = document.getElementById('toast-content');
+      const styles = {
+        info: 'bg-sky-50 text-sky-900 border-sky-300',
+        success: 'bg-emerald-50 text-emerald-900 border-emerald-400',
+        warning: 'bg-amber-50 text-amber-900 border-amber-400'
+      };
+      content.className = `px-4 py-2.5 rounded-2xl shadow-xl border-2 font-bold text-xs sm:text-sm flex items-center gap-2 ${styles[variant] || styles.info}`;
+      content.innerHTML = `<span>${variant === 'success' ? '🌟' : variant === 'warning' ? '💡' : '✨'}</span><span>${msg}</span>`;
+      box.classList.remove('opacity-0', 'translate-y-3');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => box.classList.add('opacity-0', 'translate-y-3'), 2800);
+    }
+
+    /* ============================================================================
+       2. คลังข้อมูลบัตรภารกิจ (1. ตั้งฉาก -> 2. ไม่ตั้งฉาก -> 3. หลากหลาย -> 4. รูปหลายเหลี่ยม)
+       ============================================================================ */
+    const GEO_KIND_LABELS = {
+      line: 'เส้นตรง',
+      ray: 'รังสี',
+      segment: 'ส่วนของเส้นตรง'
+    };
+
+    const CARD_CATEGORIES = [
+      { id: 0, short: 'ทั้งหมด (18)' },
+      { id: 1, short: '1. ตั้งฉากกัน (4)' },
+      { id: 2, short: '2. ไม่ตั้งฉาก (4)' },
+      { id: 3, short: '3. หลากหลาย (4)' },
+      { id: 4, short: '4. รูปหลายเหลี่ยม (6)' }
+    ];
+
+    const MISSION_CARDS = [
+      // --- ประเภทที่ 1: ภาพเส้นตรง/รังสี/ส่วนของเส้นตรงที่ตั้งฉากกัน (มี 3-4 เส้นให้เลือกวัด) ---
+      {
+        code: 'A1',
+        type: 1,
+        isPerpendicular: true,
+        line1Kind: 'line',
+        line2Kind: 'line',
+        name1: 'AB',
+        name2: 'CD',
+        targetVertex: { x: 240, y: 220, id: 'จุดตัดที่ 1' },
+        angle1: 0,
+        angle2: 90,
+        trueAngleDiff: 90,
+        lines: [
+          { name: 'AB', kind: 'line', x1: 80, y1: 220, x2: 540, y2: 220, l1: 'A', l2: 'B', color: '#0284c7' },
+          { name: 'CD', kind: 'line', x1: 240, y1: 55, x2: 240, y2: 365, l1: 'C', l2: 'D', color: '#9333ea' },
+          { name: 'EF', kind: 'ray',  x1: 385, y1: 220, x2: 500, y2: 75,  l1: 'E', l2: 'F', color: '#ea580c' }
+        ],
+        intersections: [
+          { x: 240, y: 220, label: 'จุดตัด AB-CD' },
+          { x: 385, y: 220, label: 'จุด E' }
+        ],
+        defaultLines: ['AB', 'CD'],
+        title: '3 เส้นตัดกัน : เส้นตรง AB, เส้นตรง CD และ รังสี EF',
+        explanation: 'เมื่อใช้ไม้ฉากวัดที่จุดตัดระหว่างเส้นตรง AB กับเส้นตรง CD จะพบว่าทำมุมฉาก 90° พอดี ส่วนรังสี EF ทำมุมแหลมกับ AB เขียนสัญลักษณ์ได้เป็น AB ⊥ CD'
+      },
+      {
+        code: 'A2',
+        type: 1,
+        isPerpendicular: true,
+        line1Kind: 'segment',
+        line2Kind: 'ray',
+        name1: 'กข',
+        name2: 'คง',
+        targetVertex: { x: 330, y: 285, id: 'จุด ค' },
+        angle1: 0,
+        angle2: -90,
+        trueAngleDiff: 90,
+        lines: [
+          { name: 'กข', kind: 'segment', x1: 85, y1: 285, x2: 535, y2: 285, l1: 'ก', l2: 'ข', color: '#0284c7' },
+          { name: 'คง', kind: 'ray',     x1: 330, y1: 285, x2: 330, y2: 65,  l1: 'ค', l2: 'ง', color: '#9333ea' },
+          { name: 'คจ', kind: 'ray',     x1: 330, y1: 285, x2: 175, y2: 105, l1: '',  l2: 'จ', color: '#0d9488' }
+        ],
+        intersections: [
+          { x: 330, y: 285, label: 'จุด ค' }
+        ],
+        defaultLines: ['กข', 'คง'],
+        title: '3 เส้นร่วมจุด : ส่วนของเส้นตรง กข, รังสี คง และ รังสี คจ',
+        explanation: 'รังสี คง ตั้งตรงบนส่วนของเส้นตรง กข ทำมุมฉาก 90° พอดี ส่วนรังสี คจ เอียงทำมุมแหลม 49° เขียนสัญลักษณ์ได้เป็น กข ⊥ คง'
+      },
+      {
+        code: 'A3',
+        type: 1,
+        isPerpendicular: true,
+        line1Kind: 'line',
+        line2Kind: 'segment',
+        name1: 'MN',
+        name2: 'RS',
+        targetVertex: { x: 225, y: 125, id: 'จุดตัด MN-RS' },
+        angle1: 0,
+        angle2: 90,
+        trueAngleDiff: 90,
+        lines: [
+          { name: 'MN', kind: 'line',    x1: 80, y1: 125, x2: 540, y2: 125, l1: 'M', l2: 'N', color: '#0284c7' },
+          { name: 'PQ', kind: 'line',    x1: 80, y1: 255, x2: 540, y2: 350, l1: 'P', l2: 'Q', color: '#0d9488' },
+          { name: 'RS', kind: 'segment', x1: 225, y1: 58, x2: 225, y2: 360, l1: 'R', l2: 'S', color: '#9333ea' },
+          { name: 'TU', kind: 'ray',     x1: 375, y1: 316, x2: 505, y2: 80,  l1: 'T', l2: 'U', color: '#ea580c' }
+        ],
+        intersections: [
+          { x: 225, y: 125, label: 'จุดตัด MN-RS' },
+          { x: 225, y: 285, label: 'จุดตัด PQ-RS' },
+          { x: 480, y: 125, label: 'จุดตัด MN-TU' }
+        ],
+        defaultLines: ['MN', 'RS'],
+        title: '4 เส้นตัดกัน : เส้นตรง MN, PQ, ส่วนของเส้นตรง RS และ รังสี TU',
+        explanation: 'ส่วนของเส้นตรง RS ตัดกับเส้นตรง MN เป็นมุมฉาก 90° พอดี ส่วนเส้นตรง PQ วางเอียงจึงทำมุม 78° กับ RS (ไม่ตั้งฉาก) เขียนสัญลักษณ์ได้เป็น MN ⊥ RS'
+      },
+      {
+        code: 'A4',
+        type: 1,
+        isPerpendicular: true,
+        line1Kind: 'segment',
+        line2Kind: 'segment',
+        name1: 'ดต',
+        name2: 'ตถ',
+        targetVertex: { x: 175, y: 315, id: 'จุด ต' },
+        angle1: 90,
+        angle2: 0,
+        trueAngleDiff: 90,
+        lines: [
+          { name: 'ดต', kind: 'segment', x1: 175, y1: 75,  x2: 175, y2: 315, l1: 'ด', l2: 'ต', color: '#0284c7' },
+          { name: 'ตถ', kind: 'segment', x1: 175, y1: 315, x2: 495, y2: 315, l1: '',  l2: 'ถ', color: '#9333ea' },
+          { name: 'ทธ', kind: 'ray',     x1: 175, y1: 315, x2: 445, y2: 105, l1: 'ท', l2: 'ธ', color: '#ea580c' }
+        ],
+        intersections: [
+          { x: 175, y: 315, label: 'จุด ต (ท)' }
+        ],
+        defaultLines: ['ดต', 'ตถ'],
+        title: '3 เส้นจากจุดมุม : ส่วนของเส้นตรง ดต, ตถ และ รังสี ทธ',
+        explanation: 'ส่วนของเส้นตรง ดต และส่วนของเส้นตรง ตถ มาบรรจบกันเป็นมุมฉาก 90° ที่จุด ต ส่วนรังสี ทธ พุ่งเฉียงแบ่งมุมออก เขียนสัญลักษณ์ได้เป็น ดต ⊥ ตถ'
+      },
+
+      // --- ประเภทที่ 2: ภาพเส้นตรง/รังสี/ส่วนของเส้นตรงที่ไม่ตั้งฉากกัน (มี 3-4 เส้นให้ตรวจสอบ) ---
+      {
+        code: 'B1',
+        type: 2,
+        isPerpendicular: false,
+        line1Kind: 'line',
+        line2Kind: 'line',
+        name1: 'EF',
+        name2: 'GH',
+        targetVertex: { x: 245, y: 225, id: 'จุดตัด EF-GH' },
+        angle1: 0,
+        angle2: 58,
+        trueAngleDiff: 58,
+        lines: [
+          { name: 'EF', kind: 'line', x1: 80,  y1: 225, x2: 540, y2: 225, l1: 'E', l2: 'F', color: '#0284c7' },
+          { name: 'GH', kind: 'line', x1: 145, y1: 65,  x2: 345, y2: 385, l1: 'G', l2: 'H', color: '#9333ea' },
+          { name: 'IJ', kind: 'ray',  x1: 410, y1: 225, x2: 305, y2: 65,  l1: 'I', l2: 'J', color: '#ea580c' }
+        ],
+        intersections: [
+          { x: 245, y: 225, label: 'จุดตัด EF-GH' },
+          { x: 410, y: 225, label: 'จุด I' }
+        ],
+        defaultLines: ['EF', 'GH'],
+        title: '3 เส้นตัดกัน : เส้นตรง EF, เส้นตรง GH และ รังสี IJ (ไม่มีมุมฉาก)',
+        explanation: 'เมื่อนำไม้ฉากไปวัดทุกจุดตัดจะพบว่า เส้นตรง GH ทำมุม 58° และรังสี IJ ทำมุม 57° กับเส้นตรง EF ไม่มีคู่ใดทำมุมฉาก 90° เลย'
+      },
+      {
+        code: 'B2',
+        type: 2,
+        isPerpendicular: false,
+        line1Kind: 'segment',
+        line2Kind: 'ray',
+        name1: 'บป',
+        name2: 'ผฝ',
+        targetVertex: { x: 310, y: 295, id: 'จุด ผ' },
+        angle1: 0,
+        angle2: -128,
+        trueAngleDiff: 128,
+        lines: [
+          { name: 'บป', kind: 'segment', x1: 85,  y1: 295, x2: 535, y2: 295, l1: 'บ', l2: 'ป', color: '#0284c7' },
+          { name: 'ผฝ', kind: 'ray',     x1: 310, y1: 295, x2: 170, y2: 115, l1: 'ผ', l2: 'ฝ', color: '#9333ea' },
+          { name: 'พฟ', kind: 'ray',     x1: 310, y1: 295, x2: 475, y2: 145, l1: '',  l2: 'ฟ', color: '#0d9488' }
+        ],
+        intersections: [
+          { x: 310, y: 295, label: 'จุด ผ (พ)' }
+        ],
+        defaultLines: ['บป', 'ผฝ'],
+        title: '3 เส้นร่วมจุด : ส่วนของเส้นตรง บป, รังสี ผฝ และ รังสี พฟ',
+        explanation: 'เมื่อวางไม้ฉากวัดมุมทั้งหมดที่จุด ผ จะพบว่าเกิดมุม 52°, 86° และ 42° ไม่มีคู่ใดทาบมุมฉาก 90° ได้สนิท จึงไม่มีคู่ที่ตั้งฉากกัน'
+      },
+      {
+        code: 'B3',
+        type: 2,
+        isPerpendicular: false,
+        line1Kind: 'line',
+        line2Kind: 'segment',
+        name1: 'KL',
+        name2: 'OP',
+        targetVertex: { x: 210, y: 135, id: 'จุดตัด KL-OP' },
+        angle1: 0,
+        angle2: 65,
+        trueAngleDiff: 65,
+        lines: [
+          { name: 'KL', kind: 'line',    x1: 80,  y1: 135, x2: 540, y2: 135, l1: 'K', l2: 'L', color: '#0284c7' },
+          { name: 'MN', kind: 'line',    x1: 80,  y1: 285, x2: 540, y2: 285, l1: 'M', l2: 'N', color: '#0d9488' },
+          { name: 'OP', kind: 'segment', x1: 175, y1: 60,  x2: 315, y2: 360, l1: 'O', l2: 'P', color: '#9333ea' },
+          { name: 'QR', kind: 'ray',     x1: 355, y1: 355, x2: 470, y2: 70,  l1: 'Q', l2: 'R', color: '#ea580c' }
+        ],
+        intersections: [
+          { x: 210, y: 135, label: 'จุดตัด KL-OP' },
+          { x: 280, y: 285, label: 'จุดตัด MN-OP' },
+          { x: 444, y: 135, label: 'จุดตัด KL-QR' },
+          { x: 383, y: 285, label: 'จุดตัด MN-QR' }
+        ],
+        defaultLines: ['KL', 'OP'],
+        title: '4 เส้นตัดกัน : เส้นตรง KL, MN, ส่วนของเส้นตรง OP และ รังสี QR',
+        explanation: 'เส้นตัดขวาง OP และรังสี QR ต่างวางเอียงทำมุม 65° และ 68° กับเส้นตรงทั้งสอง ไม่มีจุดตัดใดเกิดมุมฉาก 90° เลย'
+      },
+      {
+        code: 'B4',
+        type: 2,
+        isPerpendicular: false,
+        line1Kind: 'segment',
+        line2Kind: 'segment',
+        name1: 'ยร',
+        name2: 'รล',
+        targetVertex: { x: 245, y: 310, id: 'จุด ร' },
+        angle1: 59,
+        angle2: -10,
+        trueAngleDiff: 111,
+        lines: [
+          { name: 'ยร', kind: 'segment', x1: 125, y1: 105, x2: 245, y2: 310, l1: 'ย', l2: 'ร', color: '#0284c7' },
+          { name: 'รล', kind: 'segment', x1: 245, y1: 310, x2: 455, y2: 270, l1: '',  l2: 'ล', color: '#9333ea' },
+          { name: 'ลว', kind: 'segment', x1: 455, y1: 270, x2: 515, y2: 85,  l1: '',  l2: 'ว', color: '#ea580c' }
+        ],
+        intersections: [
+          { x: 245, y: 310, label: 'จุด ร' },
+          { x: 455, y: 270, label: 'จุด ล' }
+        ],
+        defaultLines: ['ยร', 'รล'],
+        title: '3 ส่วนของเส้นตรงต่อกัน : ยร, รล และ ลว',
+        explanation: 'เมื่อทาบไม้ฉากที่จุด ร และจุด ล จะพบว่ามุมทั้งสองจุดเป็นมุมป้าน (111° และ 118°) กางมากกว่ามุมฉาก 90° จึงไม่ตั้งฉากกัน'
+      },
+
+      // --- ประเภทที่ 3: ลักษณะหลากหลาย (มี 3-4 เส้น พร้อมตัวหลอกตาและแนวเอียง) ---
+      {
+        code: 'C1',
+        type: 3,
+        isPerpendicular: true,
+        line1Kind: 'line',
+        line2Kind: 'segment',
+        name1: 'XY',
+        name2: 'ZW',
+        targetVertex: { x: 280, y: 210, id: 'จุดตัดกลาง' },
+        angle1: 45,
+        angle2: -45,
+        trueAngleDiff: 90,
+        lines: [
+          { name: 'XY', kind: 'line',    x1: 135, y1: 65,  x2: 425, y2: 355, l1: 'X', l2: 'Y', color: '#0284c7' },
+          { name: 'ZW', kind: 'segment', x1: 150, y1: 340, x2: 410, y2: 80,  l1: 'Z', l2: 'W', color: '#9333ea' },
+          { name: 'UV', kind: 'ray',     x1: 280, y1: 210, x2: 535, y2: 210, l1: 'U', l2: 'V', color: '#ea580c' }
+        ],
+        intersections: [
+          { x: 280, y: 210, label: 'จุดตัดกลาง (U)' }
+        ],
+        defaultLines: ['XY', 'ZW'],
+        title: 'ตัว X เอียง 45° + รังสี UV : เส้นตรง XY, ส่วนของเส้นตรง ZW และ รังสี UV',
+        explanation: 'จุดหลอกตา! แม้เส้นตรง XY และส่วนของเส้นตรง ZW จะวางเอียงเป็นรูปตัว X และมีรังสี UV คั่นกลาง แต่เมื่อหมุนไม้ฉากทาบตามแนว XY กับ ZW จะทำมุมฉาก 90° พอดี เขียนสัญลักษณ์ได้เป็น XY ⊥ ZW'
+      },
+      {
+        code: 'C2',
+        type: 3,
+        isPerpendicular: false,
+        line1Kind: 'segment',
+        line2Kind: 'ray',
+        name1: 'KL',
+        name2: 'VW',
+        targetVertex: { x: 245, y: 285, id: 'จุด V' },
+        angle1: 0,
+        angle2: -82,
+        trueAngleDiff: 82,
+        lines: [
+          { name: 'KL', kind: 'segment', x1: 80,  y1: 285, x2: 540, y2: 285, l1: 'K', l2: 'L', color: '#0284c7' },
+          { name: 'VW', kind: 'ray',     x1: 245, y1: 285, x2: 276, y2: 65,  l1: 'V', l2: 'W', color: '#9333ea' },
+          { name: 'PQ', kind: 'ray',     x1: 395, y1: 285, x2: 520, y2: 140, l1: 'P', l2: 'Q', color: '#0d9488' }
+        ],
+        intersections: [
+          { x: 245, y: 285, label: 'จุด V' },
+          { x: 395, y: 285, label: 'จุด P' }
+        ],
+        defaultLines: ['KL', 'VW'],
+        title: 'กับดักสายตา 82° : ส่วนของเส้นตรง KL, รังสี VW และ รังสี PQ',
+        explanation: 'รังสี VW ดูคล้ายตั้งฉากกับส่วนของเส้นตรง KL มาก แต่เมื่อวางไม้ฉากวัดอย่างละเอียดจะพบว่าเอียงทำมุม 82° (เบี่ยงเข้า 8°) จึงไม่ตั้งฉากกัน'
+      },
+      {
+        code: 'C3',
+        type: 3,
+        isPerpendicular: true,
+        line1Kind: 'segment',
+        line2Kind: 'ray',
+        name1: 'พฟ',
+        name2: 'ภม',
+        targetVertex: { x: 315, y: 230, id: 'จุด ภ' },
+        angle1: 26,
+        angle2: -64,
+        trueAngleDiff: 90,
+        lines: [
+          { name: 'พฟ', kind: 'segment', x1: 120, y1: 135, x2: 495, y2: 318, l1: 'พ', l2: 'ฟ', color: '#0284c7' },
+          { name: 'ภม', kind: 'ray',     x1: 315, y1: 230, x2: 402, y2: 52,  l1: 'ภ', l2: 'ม', color: '#9333ea' },
+          { name: 'ยร', kind: 'line',    x1: 205, y1: 58,  x2: 205, y2: 365, l1: 'ย', l2: 'ร', color: '#ea580c' }
+        ],
+        intersections: [
+          { x: 315, y: 230, label: 'จุด ภ' },
+          { x: 205, y: 176, label: 'จุดตัด พฟ-ยร' }
+        ],
+        defaultLines: ['พฟ', 'ภม'],
+        title: 'ตัว T เอียง 26° + เส้นตัด ยร : ส่วนของเส้นตรง พฟ, รังสี ภม และ เส้นตรง ยร',
+        explanation: 'แม้ส่วนของเส้นตรง พฟ จะวางเอียง 26° และมีเส้นตรงแนวตั้ง ยร ตัดผ่าน แต่เมื่อหมุนไม้ฉากทาบที่จุด ภ จะพบว่ารังสี ภม ตั้งฉาก 90° กับ พฟ พอดี เขียนสัญลักษณ์ได้เป็น พฟ ⊥ ภม'
+      },
+      {
+        code: 'C4',
+        type: 3,
+        isPerpendicular: false,
+        line1Kind: 'segment',
+        line2Kind: 'segment',
+        name1: 'ยร',
+        name2: 'รล',
+        targetVertex: { x: 325, y: 275, id: 'จุด ร' },
+        angle1: 170,
+        angle2: -93,
+        trueAngleDiff: 97,
+        lines: [
+          { name: 'ยร', kind: 'segment', x1: 105, y1: 314, x2: 325, y2: 275, l1: 'ย', l2: 'ร', color: '#0284c7' },
+          { name: 'รล', kind: 'segment', x1: 325, y1: 275, x2: 314, y2: 65,  l1: '',  l2: 'ล', color: '#9333ea' },
+          { name: 'รว', kind: 'ray',     x1: 325, y1: 275, x2: 520, y2: 140, l1: '',  l2: 'ว', color: '#ea580c' }
+        ],
+        intersections: [
+          { x: 325, y: 275, label: 'จุด ร' }
+        ],
+        defaultLines: ['ยร', 'รล'],
+        title: 'มุมป้านนิดๆ 97° : ส่วนของเส้นตรง ยร, รล และ รังสี รว',
+        explanation: 'ส่วนของเส้นตรง ยร และ รล ดูคล้ายมุมฉากที่วางเอียง แต่เมื่อหมุนไม้ฉากทาบที่จุด ร จะเห็นช่องว่างเล็กๆ เพราะกางถึง 97° จึงไม่มีคู่ใดตั้งฉากกัน'
+      },
+
+      // --- ประเภทที่ 4: รูปหลายเหลี่ยมหลากหลายรูปแบบ (มีทั้งมุมฉากและหลายมุมที่ไม่ตั้งฉาก) ---
+      {
+        code: 'D1',
+        type: 4,
+        isCustomPolygon: true,
+        isOpenChain: false,
+        polyName: 'ABCDE',
+        isPerpendicular: true,
+        line1Kind: 'segment',
+        line2Kind: 'segment',
+        name1: 'AE',
+        name2: 'AB',
+        targetVertex: { x: 115, y: 315, id: 'A' },
+        angle1: -90,
+        angle2: 0,
+        trueAngleDiff: 90,
+        vertices: [
+          { id: 'A', x: 115, y: 315, lx: 115, ly: 344 },
+          { id: 'B', x: 525, y: 315, lx: 530, ly: 344 },
+          { id: 'C', x: 410, y: 74,  lx: 428, ly: 70 },
+          { id: 'D', x: 295, y: 205, lx: 295, ly: 234 },
+          { id: 'E', x: 115, y: 58,  lx: 90,  ly: 63 }
+        ],
+        rightCorners: [{ x: 115, y: 315, a1: -90, a2: 0, pair: ['AE', 'AB'] }],
+        segments: ['AE', 'AB', 'BC', 'CD', 'DE'],
+        defaultSegs: ['DE', 'CD'],
+        overlayBadges: [
+          { x: 145, y: 286, w: 94, text: 'มุม A = 90° ✓', isRight: true },
+          { x: 242, y: 160, w: 106, text: 'มุม D ≈ 94° ✗', isRight: false }
+        ],
+        title: 'รูปหลายเหลี่ยม ABCDE : หาคู่ส่วนของเส้นตรงที่ตั้งฉากกัน',
+        explanation: 'เมื่อลากมุมฉากของไม้ฉากไปวางทาบที่จุดยอด A จะพบว่าส่วนของเส้นตรง AE และส่วนของเส้นตรง AB แนบสนิทกับขอบไม้ฉากพอดี (ทำมุม 90°) เขียนสัญลักษณ์ได้เป็น AE ⊥ AB'
+      },
+      {
+        code: 'D2',
+        type: 4,
+        isCustomPolygon: true,
+        isOpenChain: false,
+        polyName: 'กขคง',
+        isPerpendicular: true,
+        line1Kind: 'segment',
+        line2Kind: 'segment',
+        name1: 'กข',
+        name2: 'ขค',
+        targetVertex: { x: 220, y: 290, id: 'ข' },
+        angle1: -75,
+        angle2: 15,
+        trueAngleDiff: 90,
+        vertices: [
+          { id: 'ก', x: 269, y: 106, lx: 256, ly: 90 },
+          { id: 'ข', x: 220, y: 290, lx: 198, ly: 312 },
+          { id: 'ค', x: 442, y: 350, lx: 462, ly: 362 },
+          { id: 'ง', x: 465, y: 135, lx: 486, ly: 132 }
+        ],
+        rightCorners: [{ x: 220, y: 290, a1: -75, a2: 15, pair: ['กข', 'ขค'] }],
+        segments: ['กข', 'ขค', 'คง', 'งก'],
+        defaultSegs: ['คง', 'งก'],
+        overlayBadges: [
+          { x: 238, y: 255, w: 94, text: 'มุม ข = 90° ✓', isRight: true },
+          { x: 365, y: 145, w: 100, text: 'มุม ง ≈ 95° ✗', isRight: false }
+        ],
+        title: 'รูปสี่เหลี่ยม กขคง (มุมฉากวางเอียง)',
+        explanation: 'แม้รูปสี่เหลี่ยม กขคง จะวางเอียง แต่เมื่อหมุนไม้ฉากสามเหลี่ยมทาบที่จุดยอด ข จะพบว่าส่วนของเส้นตรง กข และส่วนของเส้นตรง ขค ทำมุมฉาก 90° พอดี เขียนสัญลักษณ์ได้เป็น กข ⊥ ขค'
+      },
+      {
+        code: 'D3',
+        type: 4,
+        isCustomPolygon: true,
+        isOpenChain: false,
+        polyName: 'PQRSTU',
+        isPerpendicular: true,
+        line1Kind: 'segment',
+        line2Kind: 'segment',
+        name1: 'PQ',
+        name2: 'QR',
+        targetVertex: { x: 140, y: 305, id: 'Q' },
+        angle1: -90,
+        angle2: 0,
+        trueAngleDiff: 90,
+        vertices: [
+          { id: 'P', x: 140, y: 95,  lx: 118, ly: 92 },
+          { id: 'Q', x: 140, y: 305, lx: 118, ly: 322 },
+          { id: 'R', x: 380, y: 305, lx: 395, ly: 326 },
+          { id: 'S', x: 485, y: 225, lx: 508, ly: 228 },
+          { id: 'T', x: 425, y: 95,  lx: 446, ly: 86 },
+          { id: 'U', x: 275, y: 155, lx: 275, ly: 132 }
+        ],
+        rightCorners: [{ x: 140, y: 305, a1: -90, a2: 0, pair: ['PQ', 'QR'] }],
+        segments: ['PQ', 'QR', 'RS', 'ST', 'TU', 'UP'],
+        defaultSegs: ['ST', 'TU'],
+        overlayBadges: [
+          { x: 162, y: 274, w: 94, text: 'มุม Q = 90° ✓', isRight: true },
+          { x: 342, y: 108, w: 102, text: 'มุม T ≈ 95° ✗', isRight: false }
+        ],
+        title: 'รูปหกเหลี่ยม PQRSTU (หาคู่ส่วนของเส้นตรงที่ตั้งฉากกัน)',
+        explanation: 'เมื่อนำไม้ฉากวัดมุมของรูปหกเหลี่ยม PQRSTU จะพบว่าที่มุม Q ส่วนของเส้นตรง PQ และ QR ทาบมุมฉาก 90° ได้สนิทพอดี เขียนสัญลักษณ์ได้เป็น PQ ⊥ QR'
+      },
+      {
+        code: 'D4',
+        type: 4,
+        isCustomPolygon: true,
+        isOpenChain: true,
+        polyName: 'จฉชซญ',
+        isPerpendicular: false,
+        line1Kind: 'segment',
+        line2Kind: 'segment',
+        name1: 'ชซ',
+        name2: 'ซญ',
+        targetVertex: { x: 370, y: 155, id: 'ซ' },
+        angle1: 90,
+        angle2: -25.64,
+        trueAngleDiff: 116,
+        vertices: [
+          { id: 'จ', x: 120, y: 95,  lx: 100, ly: 92 },
+          { id: 'ฉ', x: 165, y: 305, lx: 145, ly: 324 },
+          { id: 'ช', x: 370, y: 290, lx: 386, ly: 312 },
+          { id: 'ซ', x: 370, y: 155, lx: 352, ly: 138 },
+          { id: 'ญ', x: 495, y: 95,  lx: 515, ly: 92 }
+        ],
+        rightCorners: [],
+        segments: ['จฉ', 'ฉช', 'ชซ', 'ซญ'],
+        defaultSegs: ['ชซ', 'ซญ'],
+        overlayBadges: [
+          { x: 185, y: 268, w: 100, text: 'มุม ฉ ≈ 98° ✗', isRight: false },
+          { x: 388, y: 145, w: 106, text: 'มุม ซ ≈ 116° ✗', isRight: false }
+        ],
+        title: 'เส้นหักหลายส่วน จฉชซญ : ตรวจสอบว่ามีคู่ใดตั้งฉากกันหรือไม่',
+        explanation: 'เมื่อนำไม้ฉากวัดทุกจุดหักมุม (จุด ฉ = 98°, จุด ช = 94°, จุด ซ = 116°) จะพบว่าทุกมุมเป็นมุมป้านมากกว่า 90° จึงไม่มีส่วนของเส้นตรงคู่ใดตั้งฉากกัน'
+      },
+      {
+        code: 'D5',
+        type: 4,
+        isCustomPolygon: true,
+        isOpenChain: false,
+        polyName: 'MNOP',
+        isPerpendicular: true,
+        line1Kind: 'segment',
+        line2Kind: 'segment',
+        name1: 'MN',
+        name2: 'NO',
+        targetVertex: { x: 145, y: 310, id: 'N' },
+        angle1: -90,
+        angle2: 0,
+        trueAngleDiff: 90,
+        vertices: [
+          { id: 'M', x: 145, y: 105, lx: 122, ly: 102 },
+          { id: 'N', x: 145, y: 310, lx: 122, ly: 328 },
+          { id: 'O', x: 490, y: 310, lx: 506, ly: 328 },
+          { id: 'P', x: 365, y: 105, lx: 382, ly: 98 }
+        ],
+        rightCorners: [
+          { x: 145, y: 310, a1: -90, a2: 0, pair: ['MN', 'NO'] },
+          { x: 145, y: 105, a1: 0, a2: 90, pair: ['PM', 'MN'] }
+        ],
+        segments: ['MN', 'NO', 'OP', 'PM'],
+        defaultSegs: ['NO', 'OP'],
+        overlayBadges: [
+          { x: 165, y: 278, w: 94, text: 'มุม N = 90° ✓', isRight: true },
+          { x: 165, y: 116, w: 96, text: 'มุม M = 90° ✓', isRight: true }
+        ],
+        title: 'รูปสี่เหลี่ยมคางหมูมุมฉาก MNOP : หาคู่ส่วนของเส้นตรงที่ตั้งฉากกัน',
+        explanation: 'รูปสี่เหลี่ยมคางหมูมุมฉาก MNOP มีมุมฉาก 2 มุม คือ มุม N (MN ⊥ NO) และ มุม M (PM ⊥ MN) เมื่อวางไม้ฉากที่จุด N หรือ M ขอบไม้ฉากจะแนบสนิท 90° พอดี'
+      },
+      {
+        code: 'D6',
+        type: 4,
+        isCustomPolygon: true,
+        isOpenChain: false,
+        polyName: 'วศษส',
+        isPerpendicular: false,
+        line1Kind: 'segment',
+        line2Kind: 'segment',
+        name1: 'วศ',
+        name2: 'ศษ',
+        targetVertex: { x: 125, y: 295, id: 'ศ' },
+        angle1: -72,
+        angle2: 0,
+        trueAngleDiff: 72,
+        vertices: [
+          { id: 'ว', x: 185, y: 105, lx: 164, ly: 100 },
+          { id: 'ศ', x: 125, y: 295, lx: 104, ly: 314 },
+          { id: 'ษ', x: 445, y: 295, lx: 462, ly: 314 },
+          { id: 'ส', x: 505, y: 105, lx: 524, ly: 100 }
+        ],
+        rightCorners: [],
+        segments: ['วศ', 'ศษ', 'ษส', 'สว'],
+        defaultSegs: ['วศ', 'ศษ'],
+        overlayBadges: [
+          { x: 152, y: 262, w: 98, text: 'มุม ศ ≈ 72° ✗', isRight: false },
+          { x: 382, y: 118, w: 106, text: 'มุม ส ≈ 108° ✗', isRight: false }
+        ],
+        title: 'รูปสี่เหลี่ยมด้านขนาน วศษส : ระวังภาพลวงตา!',
+        explanation: 'แม้รูปสี่เหลี่ยมด้านขนาน วศษส จะมีด้านตรงข้ามขนานกัน แต่เมื่อวางไม้ฉากตรวจสอบทั้ง 4 มุม จะพบว่ามุม ศ และมุม ส กาง 72° และ 108° ไม่มีมุมใดเป็นมุมฉาก 90° เลย'
+      }
+    ];
+
+    /* ============================================================================
+       3. สถานะของแอปพลิเคชัน (APPLICATION STATE)
+       ============================================================================ */
+    const STORAGE_KEY = 'mission90_p5_progress_v1';
+
+    let state = {
+      selectedCategory: 0,
+      currentCardIndex: 0,
+      showReferenceOverlay: false,
+      activeTool: 'setSquare', // 'setSquare' (ไม้ฉาก) | 'protractor' (โพรแทรกเตอร์)
+      protractorNeedle: 90,    // ตำแหน่งเข็มช่วยอ่านองศาบนโพรแทรกเตอร์ (0° ด้านขวา ถึง 180° ด้านซ้าย)
+      ruler: {
+        x: 340,
+        y: 230,
+        angle: 0 // องศา; ที่ 0° แนวฐานชี้ไปทาง 0° (ขวา) และแนว 90° ชี้ขึ้นไปทาง -90° (บน)
+      },
+      kForm: {
+        answerType: null, // 'perp' | 'not_perp'
+        selected1: '',
+        selected2: '',
+        reason: '',
+        showHint: false
+      },
+      progress: {
+        pSolved: {},
+        kSolved: {}
+      }
+    };
+
+    /* ============================================================================
+       4. ฟังก์ชันช่วยคำนวณ บันทึกคะแนน และสร้างสัญลักษณ์เรขาคณิต
+       ============================================================================ */
+    function loadProgress() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            state.progress.pSolved = parsed.pSolved || {};
+            state.progress.kSolved = parsed.kSolved || {};
+          }
+        }
+      } catch (e) {}
+    }
+
+    function saveProgress() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state.progress));
+      } catch (e) {}
+    }
+
+    // ปรับค่ามุมให้อยู่ในช่วง (-180, 180]
+    function normalizeAngle(deg) {
+      let a = ((deg % 360) + 360) % 360;
+      if (a > 180) a -= 360;
+      return a;
+    }
+
+    // ระยะห่างเชิงมุมที่สั้นที่สุดระหว่าง 2 ทิศทาง (0° - 180°)
+    function angularDistance(a, b) {
+      return Math.abs(normalizeAngle(a - b));
+    }
+
+    // สร้างสัญลักษณ์ทางคณิตศาสตร์เหนือชื่อจุด (เส้นตรง รังสี ส่วนของเส้นตรง)
+    function renderGeoSymbol(name, kind) {
+      const w = Math.max(26, name.length * 14);
+      let topSvg = '';
+      if (kind === 'line') {
+        topSvg = `
+          <svg width="${w}" height="10" viewBox="0 0 ${w} 10" fill="none">
+            <line x1="3" y1="5" x2="${w - 3}" y2="5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            <polyline points="7,1.5 2,5 7,8.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            <polyline points="${w - 7},1.5 ${w - 2},5 ${w - 7},8.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        `;
+      } else if (kind === 'ray') {
+        topSvg = `
+          <svg width="${w}" height="10" viewBox="0 0 ${w} 10" fill="none">
+            <line x1="2" y1="5" x2="${w - 3}" y2="5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            <polyline points="${w - 7},1.5 ${w - 2},5 ${w - 7},8.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        `;
+      } else {
+        topSvg = `
+          <svg width="${w}" height="8" viewBox="0 0 ${w} 8" fill="none">
+            <line x1="2" y1="4" x2="${w - 2}" y2="4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        `;
+      }
+      return `<span class="geo-symbol">${topSvg}<span>${name}</span></span>`;
+    }
+
+    // ดึงรายการเส้นหรือส่วนของเส้นตรงทั้งหมดในบัตรภารกิจ
+    function getCardItems(card) {
+      if (card.isCustomPolygon) {
+        return card.segments.map(seg => ({ name: seg, kind: 'segment' }));
+      }
+      return card.lines.map(l => ({ name: l.name, kind: l.kind }));
+    }
+
+    // ดึงรายการจุดตัด/จุดยอดสำหรับวางแม่เหล็กและปุ่มสแนป
+    function getCardPoints(card) {
+      if (card.isCustomPolygon) {
+        const verts = card.isOpenChain ? card.vertices.slice(1, -1) : card.vertices;
+        return verts.map(v => ({ x: v.x, y: v.y, label: `จุด ${v.id}` }));
+      }
+      return card.intersections.map(pt => ({ x: pt.x, y: pt.y, label: pt.label }));
+    }
+
+    // คำนวณทิศทาง (องศา) ของทุกแขนเส้นที่พุ่งออกจากจุด (px, py)
+    function getAnglesAtPoint(card, px, py) {
+      const angles = [];
+      if (card.isCustomPolygon) {
+        const verts = card.vertices;
+        const n = verts.length;
+        const idx = verts.findIndex(v => Math.hypot(v.x - px, v.y - py) <= 6);
+        if (idx !== -1) {
+          const v = verts[idx];
+          if (!card.isOpenChain || idx > 0) {
+            const prev = verts[(idx - 1 + n) % n];
+            angles.push(Math.atan2(prev.y - v.y, prev.x - v.x) * 180 / Math.PI);
+          }
+          if (!card.isOpenChain || idx < n - 1) {
+            const next = verts[(idx + 1) % n];
+            angles.push(Math.atan2(next.y - v.y, next.x - v.x) * 180 / Math.PI);
+          }
+        }
+        return angles;
+      }
+
+      // กรณีเส้นตรง รังสี ส่วนของเส้นตรง
+      card.lines.forEach(line => {
+        const vx = line.x2 - line.x1;
+        const vy = line.y2 - line.y1;
+        const lenSq = vx * vx + vy * vy || 1;
+        const t = Math.max(0, Math.min(1, ((px - line.x1) * vx + (py - line.y1) * vy) / lenSq));
+        const projX = line.x1 + t * vx;
+        const projY = line.y1 + t * vy;
+        const distToSeg = Math.hypot(px - projX, py - projY);
+
+        if (distToSeg <= 10) {
+          if (Math.hypot(line.x2 - px, line.y2 - py) > 8) {
+            angles.push(Math.atan2(line.y2 - py, line.x2 - px) * 180 / Math.PI);
+          }
+          if (Math.hypot(line.x1 - px, line.y1 - py) > 8) {
+            angles.push(Math.atan2(line.y1 - py, line.x1 - px) * 180 / Math.PI);
+          }
+        }
+      });
+      return angles;
+    }
+
+    // ตรวจสอบว่าไม้ฉากหรือโพรแทรกเตอร์วางตรงมุมฉาก 90° หรือไม่ (สำหรับข้อที่ตั้งฉาก)
+    function checkRulerOnRightAngle(card) {
+      if (!card.isPerpendicular) return null;
+
+      // สร้างรายการจุดมุมฉากที่เป็นไปได้ทั้งหมด
+      const targets = card.rightCorners && card.rightCorners.length > 0
+        ? card.rightCorners
+        : [{ x: card.targetVertex.x, y: card.targetVertex.y, a1: card.angle1, a2: card.angle2, pair: [card.name1, card.name2] }];
+
+      // แนวอ้างอิงของเครื่องมือในพิกัดโลก:
+      // - ไม้ฉาก: ขาขวา = ruler.angle, ขาตั้งฉาก = ruler.angle - 90
+      // - โพรแทรกเตอร์: แนวฐาน 0° = ruler.angle, แนวฐาน 180° = ruler.angle + 180, แนว 90° = ruler.angle - 90
+      const baseRight = normalizeAngle(state.ruler.angle);
+      const baseLeft = normalizeAngle(state.ruler.angle + 180);
+      const perpDir = normalizeAngle(state.ruler.angle - 90);
+      const baseCandidates = state.activeTool === 'protractor' ? [baseRight, baseLeft] : [baseRight];
+
+      for (const t of targets) {
+        const dist = Math.hypot(state.ruler.x - t.x, state.ruler.y - t.y);
+        if (dist > 14) continue;
+
+        // สำหรับเส้นตรงที่ตัดผ่านจุดตัด ยอมรับทั้งทิศทาง a และ a + 180
+        const dirs1 = card.isCustomPolygon ? [t.a1] : [t.a1, normalizeAngle(t.a1 + 180)];
+        const dirs2 = card.isCustomPolygon ? [t.a2] : [t.a2, normalizeAngle(t.a2 + 180)];
+
+        for (const baseDir of baseCandidates) {
+          for (const d1 of dirs1) {
+            for (const d2 of dirs2) {
+              const matchDirect = angularDistance(baseDir, d1) <= 4 && angularDistance(perpDir, d2) <= 4;
+              const matchCross  = angularDistance(baseDir, d2) <= 4 && angularDistance(perpDir, d1) <= 4;
+              if (matchDirect || matchCross) {
+                return t;
+              }
+            }
+          }
+        }
+      }
+      return null;
+    }
+
+    // ตรวจสอบว่าเครื่องมือวางทาบจุดตัด/จุดมุมเพื่อตรวจสอบมุมแล้วหรือยัง (สำหรับข้อที่ไม่ตั้งฉาก)
+    function checkRulerInspectingVertex(card) {
+      const points = getCardPoints(card);
+      for (const pt of points) {
+        const dist = Math.hypot(state.ruler.x - pt.x, state.ruler.y - pt.y);
+        if (dist <= 15) {
+          const lineAngles = getAnglesAtPoint(card, pt.x, pt.y);
+          const leg1 = normalizeAngle(state.ruler.angle);
+          const leg2 = normalizeAngle(state.ruler.angle - 90);
+          const legLeft = normalizeAngle(state.ruler.angle + 180);
+          for (const ang of lineAngles) {
+            if (state.activeTool === 'protractor') {
+              if (angularDistance(leg1, ang) <= 6 || angularDistance(legLeft, ang) <= 6) {
+                return pt;
+              }
+            } else {
+              if (angularDistance(leg1, ang) <= 6 || angularDistance(leg2, ang) <= 6) {
+                return pt;
+              }
+            }
+          }
+        }
+      }
+      return null;
+    }
+
+    /* ============================================================================
+       5. การจัดการเหตุการณ์เปลี่ยนข้อ เปลี่ยนหมวดหมู่ สลับเครื่องมือ และรีเซ็ต
+       ============================================================================ */
+    function setActiveTool(tool) {
+      if (state.activeTool === tool) return;
+      playSound('click');
+      state.activeTool = tool;
+      updateToolSwitcherUI();
+      renderStage();
+      showToast(
+        tool === 'protractor'
+          ? 'เปลี่ยนเป็น 🧭 โพรแทรกเตอร์ แล้ว! วางจุดกึ่งกลางที่จุดมุมและลากเข็มสีส้มวัดขนาดองศาได้เลย'
+          : 'เปลี่ยนเป็น 📐 ไม้ฉากสามเหลี่ยม แล้ว! ลากมุม 90° ไปทาบตรวจสอบเส้นตั้งฉากได้เลย',
+        'info'
+      );
+    }
+
+    function updateToolSwitcherUI() {
+      const btnSet = document.getElementById('btn-tool-setsquare');
+      const btnPro = document.getElementById('btn-tool-protractor');
+      const rotLabel = document.getElementById('rotate-tool-label');
+      if (!btnSet || !btnPro) return;
+
+      if (state.activeTool === 'setSquare') {
+        btnSet.className = 'game-btn px-2.5 py-1 rounded-lg text-xs font-extrabold flex items-center gap-1 bg-amber-400 text-slate-900 shadow-xs';
+        btnPro.className = 'game-btn px-2.5 py-1 rounded-lg text-xs font-extrabold flex items-center gap-1 text-sky-800 hover:bg-sky-200/60';
+        if (rotLabel) rotLabel.textContent = 'หมุนไม้ฉาก:';
+      } else {
+        btnSet.className = 'game-btn px-2.5 py-1 rounded-lg text-xs font-extrabold flex items-center gap-1 text-sky-800 hover:bg-sky-200/60';
+        btnPro.className = 'game-btn px-2.5 py-1 rounded-lg text-xs font-extrabold flex items-center gap-1 bg-sky-500 text-white shadow-xs';
+        if (rotLabel) rotLabel.textContent = 'หมุนโพรแทรกเตอร์:';
+      }
+    }
+
+    function selectCategory(catId) {
+      playSound('click');
+      state.selectedCategory = catId;
+      const filtered = catId === 0
+        ? MISSION_CARDS
+        : MISSION_CARDS.filter(c => c.type === catId);
+      if (filtered.length > 0) {
+        const globalIdx = MISSION_CARDS.findIndex(c => c.code === filtered[0].code);
+        selectCard(globalIdx, true);
+      } else {
+        renderAll();
+      }
+    }
+
+    function selectCard(index, silent = false) {
+      if (!silent) playSound('click');
+      state.currentCardIndex = index;
+      const card = MISSION_CARDS[index];
+      // วางตำแหน่งเครื่องมือเริ่มต้นในจุดที่มองเห็นชัด ไม่บังรูปมากเกินไป
+      state.ruler = {
+        x: 430,
+        y: 345,
+        angle: 0
+      };
+      state.protractorNeedle = 90;
+
+      // รีเซ็ตแบบฟอร์มฝั่งขวาสำหรับข้อใหม่ (แต่ถ้าเคยตอบถูกแล้วจะแสดงสถานะผ่าน)
+      const defaultPair = card.isCustomPolygon ? card.defaultSegs : card.defaultLines;
+      state.kForm = {
+        answerType: state.progress.kSolved[card.code]
+          ? (card.isPerpendicular ? 'perp' : 'not_perp')
+          : null,
+        selected1: state.progress.kSolved[card.code] ? card.name1 : (defaultPair[0] || ''),
+        selected2: state.progress.kSolved[card.code] ? card.name2 : (defaultPair[1] || ''),
+        reason: state.progress.kSolved[card.code]
+          ? (card.isPerpendicular ? 'right90' : 'not90')
+          : '',
+        showHint: false
+      };
+
+      renderAll();
+    }
+
+    function nextCard() {
+      const nextIdx = (state.currentCardIndex + 1) % MISSION_CARDS.length;
+      const nextCardObj = MISSION_CARDS[nextIdx];
+      if (state.selectedCategory !== 0 && nextCardObj.type !== state.selectedCategory) {
+        const inCat = MISSION_CARDS.filter(c => c.type === state.selectedCategory);
+        const pos = inCat.findIndex(c => c.code === MISSION_CARDS[state.currentCardIndex].code);
+        const nextInCat = inCat[(pos + 1) % inCat.length];
+        selectCard(MISSION_CARDS.findIndex(c => c.code === nextInCat.code));
+      } else {
+        selectCard(nextIdx);
+      }
+    }
+
+    function toggleReferenceOverlay() {
+      playSound('click');
+      state.showReferenceOverlay = !state.showReferenceOverlay;
+      renderStage();
+      updateOverlayButton();
+    }
+
+    function updateOverlayButton() {
+      const btn = document.getElementById('btn-toggle-overlay');
+      const txt = document.getElementById('overlay-btn-text');
+      if (state.showReferenceOverlay) {
+        btn.className = 'game-btn px-3 py-1 rounded-xl border-2 text-xs font-extrabold flex items-center gap-1.5 bg-amber-400 border-amber-500 text-slate-900 shadow-sm';
+        txt.textContent = 'ปิดเส้นมุมฉาก 90° (ครู)';
+      } else {
+        btn.className = 'game-btn px-3 py-1 rounded-xl border-2 text-xs font-extrabold flex items-center gap-1.5 bg-amber-50 border-amber-300 text-amber-800 hover:bg-amber-100';
+        txt.textContent = 'เปิดเส้นมุมฉาก 90° (ครู)';
+      }
+    }
+
+    function openResetConfirm() {
+      playSound('click');
+      document.getElementById('reset-confirm-bar').classList.remove('hidden');
+    }
+
+    function closeResetConfirm() {
+      playSound('click');
+      document.getElementById('reset-confirm-bar').classList.add('hidden');
+    }
+
+    function confirmResetProgress() {
+      playSound('click');
+      state.progress = { pSolved: {}, kSolved: {} };
+      saveProgress();
+      closeResetConfirm();
+      selectCard(0, true);
+      showToast('รีเซ็ตคะแนนและเริ่มปฏิบัติการใหม่เรียบร้อย!', 'info');
+    }
+
+    /* ============================================================================
+       6. การควบคุมไม้ฉากสามเหลี่ยม (หมุน / สแนป / ลากบนจอ)
+       ============================================================================ */
+    function rotateRulerBy(deltaDeg) {
+      playSound('click');
+      state.ruler.angle = Math.round(normalizeAngle(state.ruler.angle + deltaDeg));
+      evaluateRulerSkill(false);
+      updateRulerTransformOnly();
+    }
+
+    function snapRulerToPoint(px, py) {
+      playSound('snap');
+      state.ruler.x = px;
+      state.ruler.y = py;
+
+      // หมุนฐานของเครื่องมือให้ขนานกับเส้นแรกที่จุดนั้นโดยอัตโนมัติ เพื่อความสะดวกในการวัด
+      const card = MISSION_CARDS[state.currentCardIndex];
+      const angles = getAnglesAtPoint(card, px, py);
+      if (angles.length > 0) {
+        let targetAngle = normalizeAngle(angles[0]);
+        // หากใช้โพรแทรกเตอร์และมีเส้นที่ 2 อยู่ด้านล่างของแนวฐาน ให้พลิกโพรแทรกเตอร์ 180° เพื่อให้ส่วนโค้งครอบคลุมมุมนั้นพอดี
+        if (state.activeTool === 'protractor' && angles.length >= 2) {
+          const relSecond = normalizeAngle(angles[1] - targetAngle);
+          if (relSecond > 2 && relSecond < 178) {
+            targetAngle = normalizeAngle(targetAngle + 180);
+          }
+          // ปรับเข็มวัดมุมไปชี้ที่เส้นที่ 2 อัตโนมัติหรือค้างไว้ที่ 90° เพื่อให้เด็กอ่านค่าและตรวจสอบเองได้
+          const relAfter = normalizeAngle(angles[1] - targetAngle);
+          if (relAfter <= 0 && relAfter >= -180) {
+            state.protractorNeedle = Math.round(-relAfter);
+          } else {
+            state.protractorNeedle = 90;
+          }
+        }
+        state.ruler.angle = Math.round(targetAngle);
+      }
+      evaluateRulerSkill(false);
+      updateRulerTransformOnly();
+    }
+
+    function evaluateRulerSkill(explicitClick = false) {
+      const card = MISSION_CARDS[state.currentCardIndex];
+      const alreadySolved = !!state.progress.pSolved[card.code];
+      const toolName = state.activeTool === 'protractor' ? 'โพรแทรกเตอร์' : 'ไม้ฉาก';
+
+      if (card.isPerpendicular) {
+        const matched = checkRulerOnRightAngle(card);
+        if (matched) {
+          if (!alreadySolved) {
+            state.progress.pSolved[card.code] = true;
+            saveProgress();
+            playSound('success');
+            showToast(`ยอดเยี่ยม! วาง${toolName}วัดมุมฉาก 90° สำเร็จ (+1 คะแนนทักษะ P)`, 'success');
+            renderHeaderAndTabs();
+            renderSnapControls();
+          } else if (explicitClick) {
+            playSound('success');
+            showToast(`วัดมุมฉาก 90° ด้วย${toolName}แม่นยำมาก! ข้อนี้ผ่านทักษะ P แล้ว`, 'success');
+          }
+          return true;
+        } else if (explicitClick) {
+          playSound('wrong');
+          showToast(
+            state.activeTool === 'protractor'
+              ? 'จุดกึ่งกลางหรือแนวฐาน 0° ของโพรแทรกเตอร์ยังไม่ทาบตรงคู่ที่ตั้งฉาก 90° ลองเลื่อนและหมุนใหม่อีกครั้งนะ!'
+              : 'มุมฉากของไม้ฉากยังไม่แนบสนิทกับคู่ที่ตั้งฉาก ลองเลื่อนไปที่จุดตัด/จุดมุมและหมุนไม้ฉากดูนะ!',
+            'warning'
+          );
+        }
+      } else {
+        // ข้อที่ไม่ตั้งฉาก: ตรวจว่าวางเครื่องมือทาบจุดตัดเพื่อเปรียบเทียบมุมแล้วหรือยัง
+        const inspected = checkRulerInspectingVertex(card);
+        if (explicitClick) {
+          if (inspected) {
+            if (!alreadySolved) {
+              state.progress.pSolved[card.code] = true;
+              saveProgress();
+              playSound('success');
+              showToast(`เยี่ยมมาก! ใช้${toolName}ตรวจสอบมุมที่ ${inspected.label} แล้วพบว่าไม่ตั้งฉาก (+1 คะแนนทักษะ P)`, 'success');
+              renderHeaderAndTabs();
+              renderSnapControls();
+            } else {
+              playSound('success');
+              showToast(`ตรวจสอบด้วย${toolName}เรียบร้อยแล้ว ข้อนี้ไม่มีมุมฉาก 90°`, 'success');
+            }
+            return true;
+          } else {
+            playSound('wrong');
+            showToast(`ลาก${toolName}ไปวางที่จุดตัด/จุดมุม และหมุนฐานให้ทาบเส้นก่อนกดยืนยันนะ!`, 'warning');
+          }
+        }
+      }
+      return false;
+    }
+
+    // อัปเดตตำแหน่งและมุมของเครื่องมือใน SVG โดยไม่สร้าง DOM ใหม่ทั้งหมดขณะลาก
+    function updateRulerTransformOnly() {
+      const readout = document.getElementById('ruler-angle-readout');
+      if (readout) {
+        readout.textContent = `${Math.round(state.ruler.angle)}°`;
+      }
+
+      const card = MISSION_CARDS[state.currentCardIndex];
+      const isAligned90 = card.isPerpendicular && !!checkRulerOnRightAngle(card);
+
+      if (state.activeTool === 'setSquare') {
+        const rulerGroup = document.getElementById('interactive-set-square');
+        if (rulerGroup) {
+          rulerGroup.setAttribute('transform', `translate(${state.ruler.x}, ${state.ruler.y}) rotate(${state.ruler.angle})`);
+        }
+        const cornerBadge = document.getElementById('ruler-right-angle-mark');
+        if (cornerBadge) {
+          cornerBadge.setAttribute('stroke', isAligned90 ? '#059669' : '#e11d48');
+          cornerBadge.setAttribute('fill', isAligned90 ? 'rgba(16, 185, 129, 0.25)' : 'rgba(244, 63, 94, 0.14)');
+        }
+      } else {
+        const proGroup = document.getElementById('interactive-protractor');
+        if (proGroup) {
+          proGroup.setAttribute('transform', `translate(${state.ruler.x}, ${state.ruler.y}) rotate(${state.ruler.angle})`);
+        }
+
+        // อัปเดตสีเส้น 90° บนโพรแทรกเตอร์เมื่อวางตรงมุมฉาก
+        const line90 = document.getElementById('protractor-90-line');
+        if (line90) {
+          line90.setAttribute('stroke', isAligned90 ? '#059669' : '#e11d48');
+        }
+
+        // อัปเดตเข็มช่วยอ่านองศา (0° ขวา -> 180° ซ้าย)
+        const R = 148;
+        const nDeg = Math.max(0, Math.min(180, Math.round(state.protractorNeedle)));
+        const nRad = -nDeg * Math.PI / 180;
+        const nx = Math.cos(nRad) * (R + 4);
+        const ny = Math.sin(nRad) * (R + 4);
+        const hx = Math.cos(nRad) * (R + 10);
+        const hy = Math.sin(nRad) * (R + 10);
+
+        const needleLine = document.getElementById('protractor-needle-line');
+        const needleHandle = document.getElementById('protractor-needle-handle');
+        const needleColor = nDeg === 90 ? '#059669' : '#f97316';
+        if (needleLine) {
+          needleLine.setAttribute('x2', nx.toFixed(1));
+          needleLine.setAttribute('y2', ny.toFixed(1));
+          needleLine.setAttribute('stroke', needleColor);
+        }
+        if (needleHandle) {
+          needleHandle.setAttribute('transform', `translate(${hx.toFixed(1)}, ${hy.toFixed(1)})`);
+          const handleCircle = needleHandle.querySelector('circle');
+          if (handleCircle) handleCircle.setAttribute('fill', needleColor);
+        }
+
+        // อัปเดตแถบอ่านค่าองศาแบบเรียลไทม์ (สเกลในจากขวา และ สเกลนอกจากซ้าย)
+        const innerValEl = document.getElementById('pro-readout-inner');
+        const outerValEl = document.getElementById('pro-readout-outer');
+        const statusEl = document.getElementById('pro-readout-status');
+        if (innerValEl) innerValEl.textContent = `${nDeg}°`;
+        if (outerValEl) outerValEl.textContent = `${180 - nDeg}°`;
+        if (statusEl) {
+          if (nDeg === 90) {
+            statusEl.textContent = '✨ มุมฉาก 90° พอดี!';
+            statusEl.className = 'px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-300 font-extrabold text-[11px]';
+          } else {
+            const kindText = nDeg < 90 ? 'มุมแหลม (<90°) / มุมป้าน (>90°)' : 'มุมป้าน (>90°) / มุมแหลม (<90°)';
+            statusEl.textContent = kindText;
+            statusEl.className = 'px-2 py-0.5 rounded-full bg-orange-100 text-orange-800 border border-orange-200 font-bold text-[11px]';
+          }
+        }
+      }
+    }
+
+    /* ============================================================================
+       7. ระบบลากและหมุนเครื่องมือด้วยเมาส์และหน้าจอสัมผัส (POINTER EVENTS)
+       ============================================================================ */
+    let dragMode = null; // 'move' | 'rotate' | 'needle' | null
+    let dragOffset = { x: 0, y: 0 };
+
+    function clientToSvgCoords(svgEl, clientX, clientY) {
+      const pt = svgEl.createSVGPoint();
+      pt.x = clientX;
+      pt.y = clientY;
+      const ctm = svgEl.getScreenCTM();
+      if (!ctm) return { x: 0, y: 0 };
+      const transformed = pt.matrixTransform(ctm.inverse());
+      return { x: transformed.x, y: transformed.y };
+    }
+
+    function attachSetSquarePointerEvents() {
+      const svg = document.getElementById('mission-svg');
+      if (!svg) return;
+
+      const bodyEl = document.getElementById(
+        state.activeTool === 'protractor' ? 'protractor-drag-body' : 'ruler-drag-body'
+      );
+      const rotateEl = document.getElementById(
+        state.activeTool === 'protractor' ? 'protractor-rotate-handle' : 'ruler-rotate-handle'
+      );
+      const needleEl = document.getElementById('protractor-needle-handle');
+
+      if (bodyEl) {
+        bodyEl.addEventListener('pointerdown', (e) => {
+          e.stopPropagation();
+          dragMode = 'move';
+          const p = clientToSvgCoords(svg, e.clientX, e.clientY);
+          dragOffset.x = p.x - state.ruler.x;
+          dragOffset.y = p.y - state.ruler.y;
+          bodyEl.setPointerCapture(e.pointerId);
+        });
+      }
+
+      if (rotateEl) {
+        rotateEl.addEventListener('pointerdown', (e) => {
+          e.stopPropagation();
+          dragMode = 'rotate';
+          rotateEl.setPointerCapture(e.pointerId);
+        });
+      }
+
+      if (needleEl) {
+        needleEl.addEventListener('pointerdown', (e) => {
+          e.stopPropagation();
+          dragMode = 'needle';
+          needleEl.setPointerCapture(e.pointerId);
+        });
+      }
+
+      svg.addEventListener('pointermove', (e) => {
+        if (!dragMode) return;
+        const p = clientToSvgCoords(svg, e.clientX, e.clientY);
+        const card = MISSION_CARDS[state.currentCardIndex];
+
+        if (dragMode === 'move') {
+          let nx = Math.max(25, Math.min(595, p.x - dragOffset.x));
+          let ny = Math.max(25, Math.min(385, p.y - dragOffset.y));
+
+          // แม่เหล็กดูดเข้าจุดตัด/จุดยอดเมื่อลากเข้าใกล้ภายใน 16px
+          const pts = getCardPoints(card);
+          for (const target of pts) {
+            if (Math.hypot(nx - target.x, ny - target.y) < 16) {
+              nx = target.x;
+              ny = target.y;
+              break;
+            }
+          }
+          state.ruler.x = nx;
+          state.ruler.y = ny;
+          updateRulerTransformOnly();
+        } else if (dragMode === 'rotate') {
+          const pointerAng = Math.atan2(p.y - state.ruler.y, p.x - state.ruler.x) * 180 / Math.PI;
+          // ไม้ฉาก: ปุ่มจับอยู่ที่มุม -45° -> ชดเชย +45°
+          // โพรแทรกเตอร์: ปุ่มจับอยู่ที่ขวาสุดของฐาน (R+28, 0) มุม 0° -> ชดเชย 0°
+          let targetAngle = state.activeTool === 'protractor'
+            ? normalizeAngle(pointerAng)
+            : normalizeAngle(pointerAng + 45);
+
+          // ช่วยดูดมุมเข้าหาแนวเส้นที่จุดนั้นเมื่อห่างไม่เกิน 2.5 องศา
+          const pts = getCardPoints(card);
+          for (const pt of pts) {
+            if (Math.hypot(state.ruler.x - pt.x, state.ruler.y - pt.y) < 8) {
+              const lineAngles = getAnglesAtPoint(card, pt.x, pt.y);
+              for (const la of lineAngles) {
+                if (angularDistance(targetAngle, la) < 2.5) {
+                  targetAngle = la;
+                } else if (state.activeTool === 'protractor' && angularDistance(normalizeAngle(targetAngle + 180), la) < 2.5) {
+                  targetAngle = normalizeAngle(la + 180);
+                } else if (state.activeTool === 'setSquare' && angularDistance(normalizeAngle(targetAngle - 90), la) < 2.5) {
+                  targetAngle = normalizeAngle(la + 90);
+                }
+              }
+            }
+          }
+
+          state.ruler.angle = Math.round(targetAngle);
+          updateRulerTransformOnly();
+        } else if (dragMode === 'needle') {
+          const pointerAng = Math.atan2(p.y - state.ruler.y, p.x - state.ruler.x) * 180 / Math.PI;
+          const localDeg = normalizeAngle(pointerAng - state.ruler.angle);
+          let needleVal = localDeg <= 0 ? -localDeg : (localDeg < 90 ? 0 : 180);
+
+          // ช่วยดูดเข็มเข้าหาเส้นที่ผ่านจุดมุมนั้นภายใน 2.5 องศาเพื่ออ่านค่าได้ตรงเป๊ะ
+          const pts = getCardPoints(card);
+          for (const pt of pts) {
+            if (Math.hypot(state.ruler.x - pt.x, state.ruler.y - pt.y) < 8) {
+              const lineAngles = getAnglesAtPoint(card, pt.x, pt.y);
+              for (const la of lineAngles) {
+                const laLocal = normalizeAngle(la - state.ruler.angle);
+                if (laLocal <= 2 && laLocal >= -182) {
+                  const cand = Math.max(0, Math.min(180, -laLocal));
+                  if (Math.abs(needleVal - cand) < 2.5) {
+                    needleVal = cand;
+                  }
+                }
+              }
+            }
+          }
+
+          state.protractorNeedle = Math.max(0, Math.min(180, Math.round(needleVal)));
+          updateRulerTransformOnly();
+        }
+      });
+
+      const endDrag = () => {
+        if (dragMode) {
+          dragMode = null;
+          evaluateRulerSkill(false);
+        }
+      };
+      svg.addEventListener('pointerup', endDrag);
+      svg.addEventListener('pointercancel', endDrag);
+    }
+
+    /* ============================================================================
+       8. การเรนเดอร์ส่วนหัว (TOP BAR) และแถบเลือกข้อ
+       ============================================================================ */
+    function renderHeaderAndTabs() {
+      const pCount = Object.keys(state.progress.pSolved).length;
+      const kCount = Object.keys(state.progress.kSolved).length;
+      document.getElementById('score-p').textContent = pCount;
+      document.getElementById('total-p').textContent = MISSION_CARDS.length;
+      document.getElementById('score-k').textContent = kCount;
+      document.getElementById('total-k').textContent = MISSION_CARDS.length;
+
+      // แถบหมวดหมู่
+      const catContainer = document.getElementById('category-tabs');
+      catContainer.innerHTML = CARD_CATEGORIES.map(cat => {
+        const active = state.selectedCategory === cat.id;
+        return `
+          <button onclick="selectCategory(${cat.id})"
+            class="game-btn px-2.5 py-1 rounded-xl text-xs font-extrabold border-2 ${
+              active
+                ? 'bg-sky-500 border-sky-600 text-white shadow-xs'
+                : 'bg-sky-50/80 border-sky-200 text-sky-800 hover:bg-sky-100'
+            }">
+            ${cat.short}
+          </button>
+        `;
+      }).join('');
+
+      // แถบเลือกข้อภารกิจย่อย
+      const bar = document.getElementById('card-selector-bar');
+      const filteredCards = MISSION_CARDS
+        .map((c, idx) => ({ card: c, idx }))
+        .filter(item => state.selectedCategory === 0 || item.card.type === state.selectedCategory);
+
+      bar.innerHTML = filteredCards.map(({ card, idx }) => {
+        const isCurrent = idx === state.currentCardIndex;
+        const pDone = !!state.progress.pSolved[card.code];
+        const kDone = !!state.progress.kSolved[card.code];
+        const allDone = pDone && kDone;
+
+        let badgeClass = 'bg-slate-50 border-slate-200 text-slate-700 hover:bg-sky-50';
+        if (isCurrent) {
+          badgeClass = 'bg-amber-300 border-amber-500 text-slate-900 shadow-xs scale-[1.03]';
+        } else if (allDone) {
+          badgeClass = 'bg-emerald-50 border-emerald-400 text-emerald-800';
+        } else if (pDone || kDone) {
+          badgeClass = 'bg-purple-50 border-purple-300 text-purple-800';
+        }
+
+        return `
+          <button onclick="selectCard(${idx})"
+            class="game-btn shrink-0 px-2.5 py-1 rounded-xl border-2 text-xs font-extrabold flex items-center gap-1 ${badgeClass}">
+            <span>${card.code}</span>
+            <span class="text-[10px]">${allDone ? '🌟' : (pDone ? '🛠️' : '') + (kDone ? '🧠' : '')}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    /* ============================================================================
+       9. การเรนเดอร์พื้นที่ปฏิบัติการฝั่งซ้าย (SVG + ไม้ฉากสามเหลี่ยม)
+       ============================================================================ */
+    function renderStage() {
+      const card = MISSION_CARDS[state.currentCardIndex];
+      document.getElementById('left-card-subtitle').textContent = `${card.code} : ${card.title}`;
+
+      const stage = document.getElementById('set-square-stage');
+
+      // 1. วาดเส้นตรง รังสี ส่วนของเส้นตรง หรือ รูปหลายเหลี่ยม
+      let shapesSvg = '';
+
+      if (card.isCustomPolygon) {
+        const ptsStr = card.vertices.map(v => `${v.x},${v.y}`).join(' ');
+        if (card.isOpenChain) {
+          shapesSvg += `
+            <polyline points="${ptsStr}" fill="none" stroke="#0284c7" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" />
+          `;
+        } else {
+          shapesSvg += `
+            <polygon points="${ptsStr}" fill="rgba(56, 189, 248, 0.08)" stroke="#0284c7" stroke-width="3.6" stroke-linejoin="round" />
+          `;
+        }
+
+        // จุดยอดและชื่อจุดยอด
+        card.vertices.forEach(v => {
+          shapesSvg += `
+            <g class="cursor-pointer" onclick="snapRulerToPoint(${v.x}, ${v.y})">
+              <circle cx="${v.x}" cy="${v.y}" r="12" fill="transparent" />
+              <circle cx="${v.x}" cy="${v.y}" r="5" fill="#0369a1" stroke="#ffffff" stroke-width="2" />
+              <text x="${v.lx}" y="${v.ly}" text-anchor="middle" dominant-baseline="middle"
+                    font-size="18" font-weight="800" fill="#0f172a" stroke="#ffffff" stroke-width="4" paint-order="stroke">
+                ${v.id}
+              </text>
+            </g>
+          `;
+        });
+      } else {
+        // วาดเส้นแต่ละเส้นตามชนิด (line / ray / segment)
+        card.lines.forEach(line => {
+          const dx = line.x2 - line.x1;
+          const dy = line.y2 - line.y1;
+          const len = Math.hypot(dx, dy) || 1;
+          const ux = dx / len;
+          const uy = dy / len;
+          const nx = -uy;
+          const ny = ux;
+
+          // วาดเส้นหลัก
+          shapesSvg += `
+            <line x1="${line.x1}" y1="${line.y1}" x2="${line.x2}" y2="${line.y2}"
+                  stroke="${line.color}" stroke-width="3.6" stroke-linecap="round" />
+          `;
+
+          // หัวลูกศรปลาย (x2, y2) สำหรับ line และ ray
+          if (line.kind === 'line' || line.kind === 'ray') {
+            const aSize = 11;
+            const ax1 = line.x2 - ux * aSize + nx * (aSize * 0.52);
+            const ay1 = line.y2 - uy * aSize + ny * (aSize * 0.52);
+            const ax2 = line.x2 - ux * aSize - nx * (aSize * 0.52);
+            const ay2 = line.y2 - uy * aSize - ny * (aSize * 0.52);
+            shapesSvg += `
+              <polyline points="${ax1.toFixed(1)},${ay1.toFixed(1)} ${line.x2},${line.y2} ${ax2.toFixed(1)},${ay2.toFixed(1)}"
+                        fill="none" stroke="${line.color}" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+            `;
+          } else {
+            // จุดปลาย (x2, y2) สำหรับส่วนของเส้นตรง
+            shapesSvg += `<circle cx="${line.x2}" cy="${line.y2}" r="4.5" fill="${line.color}" stroke="#ffffff" stroke-width="1.8" />`;
+          }
+
+          // หัวลูกศรปลาย (x1, y1) สำหรับเส้นตรง (line) หรือจุดเริ่มต้นสำหรับ ray/segment
+          if (line.kind === 'line') {
+            const aSize = 11;
+            const bx1 = line.x1 + ux * aSize + nx * (aSize * 0.52);
+            const by1 = line.y1 + uy * aSize + ny * (aSize * 0.52);
+            const bx2 = line.x1 + ux * aSize - nx * (aSize * 0.52);
+            const by2 = line.y1 + uy * aSize - ny * (aSize * 0.52);
+            shapesSvg += `
+              <polyline points="${bx1.toFixed(1)},${by1.toFixed(1)} ${line.x1},${line.y1} ${bx2.toFixed(1)},${by2.toFixed(1)}"
+                        fill="none" stroke="${line.color}" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+            `;
+          } else {
+            shapesSvg += `<circle cx="${line.x1}" cy="${line.y1}" r="4.5" fill="${line.color}" stroke="#ffffff" stroke-width="1.8" />`;
+          }
+
+          // ป้ายชื่อจุดปลายทั้งสอง (l1, l2)
+          const labelOffset = 18;
+          if (line.l1) {
+            const lx1 = line.x1 - ux * 16 + nx * 12;
+            const ly1 = line.y1 - uy * 16 + ny * 12;
+            shapesSvg += `
+              <text x="${lx1.toFixed(1)}" y="${ly1.toFixed(1)}" text-anchor="middle" dominant-baseline="middle"
+                    font-size="17" font-weight="800" fill="${line.color}" stroke="#ffffff" stroke-width="4" paint-order="stroke">
+                ${line.l1}
+              </text>
+            `;
+          }
+          if (line.l2) {
+            const lx2 = line.x2 + ux * 16 + nx * (line.kind === 'line' ? 12 : labelOffset * 0.5);
+            const ly2 = line.y2 + uy * 16 + ny * (line.kind === 'line' ? 12 : labelOffset * 0.5);
+            shapesSvg += `
+              <text x="${lx2.toFixed(1)}" y="${ly2.toFixed(1)}" text-anchor="middle" dominant-baseline="middle"
+                    font-size="17" font-weight="800" fill="${line.color}" stroke="#ffffff" stroke-width="4" paint-order="stroke">
+                ${line.l2}
+              </text>
+            `;
+          }
+        });
+
+        // จุดตัดที่คลิกเพื่อวางเครื่องมือวัดมุมได้ทันที
+        card.intersections.forEach(pt => {
+          shapesSvg += `
+            <g class="cursor-pointer" onclick="snapRulerToPoint(${pt.x}, ${pt.y})">
+              <circle cx="${pt.x}" cy="${pt.y}" r="13" fill="rgba(244, 63, 94, 0.12)" />
+              <circle cx="${pt.x}" cy="${pt.y}" r="4.8" fill="#e11d48" stroke="#ffffff" stroke-width="2" />
+            </g>
+          `;
+        });
+      }
+
+      // 2. วาดเส้นอ้างอิงมุมฉาก 90° สำหรับครู (แสดงเมื่อกดปุ่มเปิดเส้นมุมฉาก)
+      let overlaySvg = '';
+      if (state.showReferenceOverlay) {
+        const drawRightSquare = (cx, cy, a1Deg, a2Deg) => {
+          const s = 22;
+          const r1 = a1Deg * Math.PI / 180;
+          const r2 = a2Deg * Math.PI / 180;
+          const p1x = cx + Math.cos(r1) * s;
+          const p1y = cy + Math.sin(r1) * s;
+          const p2x = p1x + Math.cos(r2) * s;
+          const p2y = p1y + Math.sin(r2) * s;
+          const p3x = cx + Math.cos(r2) * s;
+          const p3y = cy + Math.sin(r2) * s;
+          return `
+            <polygon points="${cx},${cy} ${p1x.toFixed(1)},${p1y.toFixed(1)} ${p2x.toFixed(1)},${p2y.toFixed(1)} ${p3x.toFixed(1)},${p3y.toFixed(1)}"
+                     fill="rgba(16, 185, 129, 0.28)" stroke="#059669" stroke-width="2.4" />
+          `;
+        };
+
+        if (card.isCustomPolygon) {
+          if (card.rightCorners && card.rightCorners.length > 0) {
+            card.rightCorners.forEach(rc => {
+              overlaySvg += drawRightSquare(rc.x, rc.y, rc.a1, rc.a2);
+            });
+          } else {
+            // วาดเส้นประอ้างอิง 90° ที่จุดเป้าหมายเพื่อเปรียบเทียบให้เห็นว่าไม่ตั้งฉาก
+            const tv = card.targetVertex;
+            const perpRad = (card.angle2 - 90) * Math.PI / 180;
+            const ex = tv.x + Math.cos(perpRad) * 145;
+            const ey = tv.y + Math.sin(perpRad) * 145;
+            overlaySvg += `
+              <line x1="${tv.x}" y1="${tv.y}" x2="${ex.toFixed(1)}" y2="${ey.toFixed(1)}"
+                    stroke="#e11d48" stroke-width="2.2" stroke-dasharray="6 4" />
+            `;
+          }
+
+          (card.overlayBadges || []).forEach(b => {
+            overlaySvg += `
+              <g>
+                <rect x="${b.x}" y="${b.y}" width="${b.w}" height="24" rx="8"
+                      fill="${b.isRight ? '#d1fae5' : '#ffe4e6'}"
+                      stroke="${b.isRight ? '#059669' : '#e11d48'}" stroke-width="1.6" />
+                <text x="${b.x + b.w / 2}" y="${b.y + 13}" text-anchor="middle" dominant-baseline="middle"
+                      font-size="11.5" font-weight="800" fill="${b.isRight ? '#065f46' : '#9f1239'}">
+                  ${b.text}
+                </text>
+              </g>
+            `;
+          });
+        } else {
+          const tv = card.targetVertex;
+          if (card.isPerpendicular) {
+            overlaySvg += drawRightSquare(tv.x, tv.y, card.angle1, card.angle2);
+            overlaySvg += `
+              <g>
+                <rect x="${tv.x + 28}" y="${tv.y - 42}" width="112" height="25" rx="8"
+                      fill="#d1fae5" stroke="#059669" stroke-width="1.6" />
+                <text x="${tv.x + 84}" y="${tv.y - 29}" text-anchor="middle" dominant-baseline="middle"
+                      font-size="11.5" font-weight="800" fill="#065f46">
+                  มุมฉาก 90° ✓
+                </text>
+              </g>
+            `;
+          } else {
+            const perpRad = (card.angle1 - 90) * Math.PI / 180;
+            const ex = tv.x + Math.cos(perpRad) * 150;
+            const ey = tv.y + Math.sin(perpRad) * 150;
+            overlaySvg += `
+              <line x1="${tv.x}" y1="${tv.y}" x2="${ex.toFixed(1)}" y2="${ey.toFixed(1)}"
+                    stroke="#e11d48" stroke-width="2.2" stroke-dasharray="6 4" />
+              <g>
+                <rect x="${tv.x + 18}" y="${tv.y - 44}" width="136" height="25" rx="8"
+                      fill="#ffe4e6" stroke="#e11d48" stroke-width="1.6" />
+                <text x="${tv.x + 86}" y="${tv.y - 31}" text-anchor="middle" dominant-baseline="middle"
+                      font-size="11.5" font-weight="800" fill="#9f1239">
+                  มุมจริง ≈ ${card.trueAngleDiff}° (≠ 90°)
+                </text>
+              </g>
+            `;
+          }
+        }
+      }
+
+      // 3. วาดเครื่องมือวัดมุม (ไม้ฉากสามเหลี่ยม หรือ โพรแทรกเตอร์ครึ่งวงกลม)
+      const isAligned90 = card.isPerpendicular && !!checkRulerOnRightAngle(card);
+      let toolSvg = '';
+
+      if (state.activeTool === 'setSquare') {
+        const legLen = 190;
+        let ticksSvg = '';
+        for (let t = 20; t < legLen - 10; t += 10) {
+          const major = t % 50 === 0;
+          const tickSize = major ? 9 : 5;
+          // ขีดสเกลบนขาแนวนอน (+x)
+          ticksSvg += `<line x1="${t}" y1="0" x2="${t}" y2="-${tickSize}" stroke="#92400e" stroke-width="${major ? 1.5 : 1}" />`;
+          // ขีดสเกลบนขาแนวตั้ง (-y)
+          ticksSvg += `<line x1="0" y1="-${t}" x2="${tickSize}" y2="-${t}" stroke="#92400e" stroke-width="${major ? 1.5 : 1}" />`;
+        }
+
+        toolSvg = `
+          <g id="interactive-set-square" transform="translate(${state.ruler.x}, ${state.ruler.y}) rotate(${state.ruler.angle})">
+            <!-- ตัวไม้ฉากสามเหลี่ยมใสโทนเหลืองอำพัน -->
+            <g id="ruler-drag-body" class="cursor-grab active:cursor-grabbing">
+              <path d="M 0,0 L ${legLen},0 L 0,-${legLen} Z"
+                    fill="rgba(253, 224, 71, 0.42)"
+                    stroke="#d97706"
+                    stroke-width="2.5"
+                    stroke-linejoin="round" />
+              <!-- ช่องสามเหลี่ยมเจาะกลางไม้ฉาก -->
+              <path d="M 28,-28 L ${legLen - 68},-28 L 28,-${legLen - 68} Z"
+                    fill="rgba(255, 255, 255, 0.55)"
+                    stroke="#f59e0b"
+                    stroke-width="1.4"
+                    stroke-linejoin="round" />
+              ${ticksSvg}
+              <!-- สัญลักษณ์มุมฉาก 90° ที่จุด (0,0) -->
+              <rect id="ruler-right-angle-mark" x="0" y="-22" width="22" height="22"
+                    fill="${isAligned90 ? 'rgba(16, 185, 129, 0.25)' : 'rgba(244, 63, 94, 0.14)'}"
+                    stroke="${isAligned90 ? '#059669' : '#e11d48'}"
+                    stroke-width="2.6"
+                    class="corner-glow" />
+              <circle cx="0" cy="0" r="4.5" fill="#e11d48" />
+              <text x="27" y="-8" font-size="11" font-weight="800" fill="#92400e">90°</text>
+            </g>
+
+            <!-- จุดจับสำหรับหมุนไม้ฉาก -->
+            <g id="ruler-rotate-handle" transform="translate(${legLen * 0.52}, -${legLen * 0.52})" class="cursor-pointer">
+              <circle cx="0" cy="0" r="15" fill="#0284c7" stroke="#ffffff" stroke-width="2.5" />
+              <text x="0" y="4" text-anchor="middle" font-size="13" font-weight="800" fill="#ffffff">↻</text>
+            </g>
+          </g>
+        `;
+      } else {
+        // สร้างโพรแทรกเตอร์ครึ่งวงกลมใส (0° - 180° ทั้งสเกลนอกและสเกลใน + เข็มช่วยวัดองศา)
+        const R = 148;
+        const rInner = 64;
+        let proTicksSvg = '';
+
+        for (let deg = 0; deg <= 180; deg += 1) {
+          const rad = -deg * Math.PI / 180;
+          const cos = Math.cos(rad);
+          const sin = Math.sin(rad);
+          const isTen = deg % 10 === 0;
+          const isFive = deg % 5 === 0;
+          const tickLen = isTen ? 11 : (isFive ? 7 : 4);
+
+          const x1 = (cos * R).toFixed(2);
+          const y1 = (sin * R).toFixed(2);
+          const x2 = (cos * (R - tickLen)).toFixed(2);
+          const y2 = (sin * (R - tickLen)).toFixed(2);
+
+          proTicksSvg += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${deg === 90 ? '#e11d48' : '#0369a1'}" stroke-width="${isTen ? 1.4 : (isFive ? 1 : 0.6)}" stroke-opacity="${isTen ? 0.95 : 0.7}" />`;
+
+          // เส้นช่วยอ่านสเกลทุก 10° ที่ขอบวงใน
+          if (isTen && deg > 0 && deg < 180) {
+            const ix1 = (cos * rInner).toFixed(2);
+            const iy1 = (sin * rInner).toFixed(2);
+            const ix2 = (cos * (rInner + 6)).toFixed(2);
+            const iy2 = (sin * (rInner + 6)).toFixed(2);
+            proTicksSvg += `<line x1="${ix1}" y1="${iy1}" x2="${ix2}" y2="${iy2}" stroke="#7e22ce" stroke-width="1" stroke-opacity="0.65" />`;
+          }
+
+          // ตัวเลขสเกลนอก (0° จากซ้ายไปขวา: 180 - deg) และสเกลใน (0° จากขวาไปซ้าย: deg)
+          if (isTen) {
+            const rotText = 90 - deg;
+            if (deg === 90) {
+              proTicksSvg += `<text x="0" y="${-(R - 23)}" text-anchor="middle" dominant-baseline="middle" font-size="11.5" font-weight="800" fill="#e11d48">90°</text>`;
+            } else {
+              // สเกลนอก (สีน้ำเงิน - เริ่ม 0° ด้านซ้าย)
+              const ox = (cos * (R - 20)).toFixed(1);
+              const oy = (sin * (R - 20)).toFixed(1);
+              proTicksSvg += `<text x="${ox}" y="${oy}" transform="rotate(${rotText}, ${ox}, ${oy})" text-anchor="middle" dominant-baseline="middle" font-size="9" font-weight="700" fill="#0369a1">${180 - deg}</text>`;
+
+              // สเกลใน (สีม่วง - เริ่ม 0° ด้านขวา)
+              const ix = (cos * (R - 36)).toFixed(1);
+              const iy = (sin * (R - 36)).toFixed(1);
+              proTicksSvg += `<text x="${ix}" y="${iy}" transform="rotate(${rotText}, ${ix}, ${iy})" text-anchor="middle" dominant-baseline="middle" font-size="8.5" font-weight="700" fill="#7e22ce">${deg}</text>`;
+            }
+          }
+        }
+
+        const nDeg = Math.max(0, Math.min(180, Math.round(state.protractorNeedle)));
+        const nRad = -nDeg * Math.PI / 180;
+        const nx = (Math.cos(nRad) * (R + 4)).toFixed(1);
+        const ny = (Math.sin(nRad) * (R + 4)).toFixed(1);
+        const hx = (Math.cos(nRad) * (R + 10)).toFixed(1);
+        const hy = (Math.sin(nRad) * (R + 10)).toFixed(1);
+        const needleColor = nDeg === 90 ? '#059669' : '#f97316';
+
+        toolSvg = `
+          <g id="interactive-protractor" transform="translate(${state.ruler.x}, ${state.ruler.y}) rotate(${state.ruler.angle})">
+            <!-- ตัวโพรแทรกเตอร์ครึ่งวงกลมใสโทนฟ้า -->
+            <g id="protractor-drag-body" class="cursor-grab active:cursor-grabbing">
+              <!-- แถบฐานด้านล่างเล็กน้อยเพื่อให้จับลากง่ายเหมือนโพรแทรกเตอร์พลาสติกจริง -->
+              <path d="M ${-R},0 A ${R},${R} 0 0 1 ${R},0 L ${R},15 L ${-R},15 Z"
+                    fill="rgba(56, 189, 248, 0.20)"
+                    stroke="#0284c7"
+                    stroke-width="2.2"
+                    stroke-linejoin="round" />
+              <!-- ช่องโค้งเจาะกลางโปร่งใสเพื่อให้มองเห็นเส้นและชื่อจุดชัด -->
+              <path d="M ${-rInner},0 A ${rInner},${rInner} 0 0 1 ${rInner},0 Z"
+                    fill="rgba(255, 255, 255, 0.45)"
+                    stroke="#38bdf8"
+                    stroke-width="1.3" />
+              ${proTicksSvg}
+              <!-- เส้นฐาน 0° - 180° และเส้นอ้างอิงมุมฉาก 90° -->
+              <line x1="${-R}" y1="0" x2="${R}" y2="0" stroke="#0f172a" stroke-width="1.6" stroke-dasharray="4 2" />
+              <line id="protractor-90-line" x1="0" y1="0" x2="0" y2="${-(R - 32)}"
+                    stroke="${isAligned90 ? '#059669' : '#e11d48'}"
+                    stroke-width="1.8" stroke-dasharray="5 3" />
+              <!-- จุดกึ่งกลางเล็งจุดยอด (Crosshair) -->
+              <circle cx="0" cy="0" r="8" fill="rgba(244, 63, 94, 0.14)" stroke="#e11d48" stroke-width="1.8" class="corner-glow" />
+              <line x1="-12" y1="0" x2="12" y2="0" stroke="#e11d48" stroke-width="1.6" />
+              <line x1="0" y1="-12" x2="0" y2="10" stroke="#e11d48" stroke-width="1.6" />
+              <circle cx="0" cy="0" r="2.8" fill="#e11d48" />
+            </g>
+
+            <!-- เข็มช่วยวัดและอ่านค่าองศาแบบลากได้ตามขอบโค้ง -->
+            <line id="protractor-needle-line" x1="0" y1="0" x2="${nx}" y2="${ny}"
+                  stroke="${needleColor}" stroke-width="2.4" stroke-linecap="round" pointer-events="none" />
+            <g id="protractor-needle-handle" transform="translate(${hx}, ${hy})" class="cursor-pointer">
+              <circle cx="0" cy="0" r="11" fill="${needleColor}" stroke="#ffffff" stroke-width="2.2" />
+              <circle cx="0" cy="0" r="3" fill="#ffffff" />
+            </g>
+
+            <!-- จุดจับสำหรับหมุนโพรแทรกเตอร์ด้านขวาของแนวฐาน 0° -->
+            <g id="protractor-rotate-handle" transform="translate(${R + 24}, 0)" class="cursor-pointer">
+              <line x1="-24" y1="0" x2="-13" y2="0" stroke="#0284c7" stroke-width="2" stroke-dasharray="3 2" />
+              <circle cx="0" cy="0" r="14" fill="#0284c7" stroke="#ffffff" stroke-width="2.4" />
+              <text x="0" y="4" text-anchor="middle" font-size="13" font-weight="800" fill="#ffffff">↻</text>
+            </g>
+          </g>
+        `;
+      }
+
+      // แถบแสดงค่าองศาที่วัดได้จากเข็มโพรแทรกเตอร์ (แสดงเฉพาะเมื่อเลือกโพรแทรกเตอร์)
+      const nDegNow = Math.max(0, Math.min(180, Math.round(state.protractorNeedle)));
+      const protractorReadoutBar = state.activeTool === 'protractor' ? `
+        <div class="mt-1.5 px-2.5 py-1.5 rounded-xl bg-sky-50 border border-sky-200 flex flex-wrap items-center justify-between gap-2 text-[11px]">
+          <div class="flex items-center gap-2 flex-wrap">
+            <span class="font-extrabold text-slate-700">🧭 ค่าที่เข็มส้มชี้:</span>
+            <span class="px-2 py-0.5 rounded-lg bg-purple-100 text-purple-800 font-extrabold">
+              สเกลใน (วัดจากขวา): <span id="pro-readout-inner">${nDegNow}°</span>
+            </span>
+            <span class="px-2 py-0.5 rounded-lg bg-sky-100 text-sky-800 font-extrabold">
+              สเกลนอก (วัดจากซ้าย): <span id="pro-readout-outer">${180 - nDegNow}°</span>
+            </span>
+          </div>
+          <span id="pro-readout-status" class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-300 font-extrabold text-[11px]">
+            ✨ มุมฉาก 90° พอดี!
+          </span>
+        </div>
+      ` : '';
+
+      const usageTipHtml = state.activeTool === 'protractor'
+        ? `💡 <b>วิธีใช้โพรแทรกเตอร์:</b> วางจุดกึ่งกลางสีแดงที่จุดมุม หมุนปุ่ม <b class="text-sky-600">↻</b> ให้ฐานทาบเส้นแรก แล้วลากปุ่ม <b class="text-orange-600">●</b> เพื่ออ่านองศา`
+        : `💡 <b>วิธีใช้ไม้ฉาก:</b> ลากตัวไม้ฉากหรือคลิกจุดตัดสีแดงเพื่อวางมุม 90° และลากปุ่ม <b class="text-sky-600">↻</b> เพื่อหมุน`;
+
+      stage.innerHTML = `
+        <div class="mission-paper rounded-2xl p-1.5 sm:p-2 border border-sky-200 relative">
+          <svg id="mission-svg" viewBox="0 0 620 410" class="w-full h-auto max-h-[380px] touch-none-area block">
+            ${shapesSvg}
+            ${overlaySvg}
+            ${toolSvg}
+          </svg>
+          ${protractorReadoutBar}
+          <div class="mt-1 px-2 flex flex-wrap items-center justify-between text-[11px] text-slate-500">
+            <span>${usageTipHtml}</span>
+            <span class="font-bold text-purple-700">${state.progress.pSolved[card.code] ? '✅ ผ่านทักษะ P แล้ว' : '⏳ รอตรวจสอบมุม'}</span>
+          </div>
+        </div>
+      `;
+
+      attachSetSquarePointerEvents();
+      renderSnapControls();
+      updateRulerTransformOnly();
+    }
+
+    function renderSnapControls() {
+      const card = MISSION_CARDS[state.currentCardIndex];
+      const container = document.getElementById('snap-controls-area');
+      const pts = getCardPoints(card);
+      const pSolved = !!state.progress.pSolved[card.code];
+
+      const snapButtons = pts.slice(0, 3).map((pt, i) => `
+        <button type="button" onclick="snapRulerToPoint(${pt.x}, ${pt.y})"
+                class="game-btn px-2 py-1 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-300 text-amber-900 font-bold text-[11px]">
+          📍 วางที่${pt.label}
+        </button>
+      `).join('');
+
+      const verifyLabel = card.isPerpendicular
+        ? (pSolved ? '✅ ผ่านทักษะ P แล้ว' : '🎯 ตรวจการวางมุมฉาก (P)')
+        : (pSolved ? '✅ ตรวจไม่พบมุมฉากแล้ว' : '🔍 ยืนยันวัดแล้วไม่ตั้งฉาก (P)');
+
+      container.innerHTML = `
+        ${snapButtons}
+        <button type="button" onclick="evaluateRulerSkill(true)"
+                class="game-btn px-3 py-1 rounded-xl font-extrabold text-xs border-2 ${
+                  pSolved
+                    ? 'bg-emerald-500 border-emerald-600 text-white'
+                    : 'bg-purple-600 hover:bg-purple-700 border-purple-700 text-white shadow-xs'
+                }">
+          ${verifyLabel}
+        </button>
+      `;
+    }
+
+    /* ============================================================================
+       10. การเรนเดอร์แผงความรู้ เหตุผล และสัญลักษณ์ฝั่งขวา (K)
+       ============================================================================ */
+    function setKAnswerType(type) {
+      playSound('click');
+      state.kForm.answerType = type;
+      state.kForm.reason = type === 'perp' ? 'right90' : 'not90';
+      renderRightPanel();
+    }
+
+    function updateKSelection(slot, val) {
+      playSound('click');
+      if (slot === 1) state.kForm.selected1 = val;
+      if (slot === 2) state.kForm.selected2 = val;
+      renderRightPanel();
+    }
+
+    function toggleHint() {
+      playSound('click');
+      state.kForm.showHint = !state.kForm.showHint;
+      renderRightPanel();
+    }
+
+    function submitKAnswer() {
+      const card = MISSION_CARDS[state.currentCardIndex];
+      const f = state.kForm;
+
+      if (!f.answerType) {
+        playSound('wrong');
+        showToast('เลือกสรุปผลการสำรวจก่อนว่า "ตั้งฉากกัน" หรือ "ไม่ตั้งฉากกัน"', 'warning');
+        return;
+      }
+
+      if (card.isPerpendicular) {
+        if (f.answerType !== 'perp') {
+          playSound('wrong');
+          showToast('ลองใช้ไม้ฉากวัดดูอีกครั้งนะ ภาพนี้มีคู่ที่ทำมุมฉาก 90° อยู่!', 'warning');
+          return;
+        }
+        if (!f.selected1 || !f.selected2 || f.selected1 === f.selected2) {
+          playSound('wrong');
+          showToast('กรุณาเลือกเส้น/ส่วนของเส้นตรง 2 เส้นที่ตั้งฉากกันให้ครบถ้วน', 'warning');
+          return;
+        }
+
+        // ตรวจสอบคู่ที่ถูกต้อง (รองรับกรณีมีหลายคู่ที่ตั้งฉาก เช่น ข้อ D5)
+        const validPairs = card.rightCorners && card.rightCorners.length > 0
+          ? card.rightCorners.map(rc => rc.pair)
+          : [[card.name1, card.name2]];
+
+        const isPairMatch = validPairs.some(pair =>
+          (pair[0] === f.selected1 && pair[1] === f.selected2) ||
+          (pair[0] === f.selected2 && pair[1] === f.selected1)
+        );
+
+        if (!isPairMatch) {
+          playSound('wrong');
+          showToast('คู่ที่เลือกยังไม่ทำมุมฉาก 90° ลองตรวจสอบชื่อจุดและใช้ไม้ฉากวัดใหม่อีกครั้งนะ!', 'warning');
+          return;
+        }
+      } else {
+        if (f.answerType !== 'not_perp') {
+          playSound('wrong');
+          showToast('ระวังภาพลวงตา! ลองนำไม้ฉากไปทาบดูมุมทุกจุดอีกครั้งว่าถึง 90° พอดีหรือไม่', 'warning');
+          return;
+        }
+      }
+
+      // ตอบถูกต้อง!
+      const firstTime = !state.progress.kSolved[card.code];
+      state.progress.kSolved[card.code] = true;
+      saveProgress();
+      playSound('success');
+      showToast(
+        firstTime
+          ? 'เก่งมากสายลับ! สรุปความรู้และสัญลักษณ์ถูกต้อง (+1 คะแนนความรู้ K)'
+          : 'ยอดเยี่ยม! คำตอบความรู้และสัญลักษณ์ถูกต้องสมบูรณ์',
+        'success'
+      );
+      renderHeaderAndTabs();
+      renderRightPanel();
+    }
+
+    function renderRightPanel() {
+      const card = MISSION_CARDS[state.currentCardIndex];
+      const container = document.getElementById('right-panel-content');
+      const items = getCardItems(card);
+      const kSolved = !!state.progress.kSolved[card.code];
+
+      const item1Obj = items.find(it => it.name === state.kForm.selected1) || items[0];
+      const item2Obj = items.find(it => it.name === state.kForm.selected2) || items[1] || items[0];
+
+      // ส่วนเลือกคู่เส้น (แสดงเมื่อเลือก "มีคู่ที่ตั้งฉากกัน")
+      let pairSelectorHtml = '';
+      if (state.kForm.answerType === 'perp') {
+        const options1 = items.map(it =>
+          `<option value="${it.name}" ${it.name === state.kForm.selected1 ? 'selected' : ''}>${GEO_KIND_LABELS[it.kind]} ${it.name}</option>`
+        ).join('');
+        const options2 = items.map(it =>
+          `<option value="${it.name}" ${it.name === state.kForm.selected2 ? 'selected' : ''}>${GEO_KIND_LABELS[it.kind]} ${it.name}</option>`
+        ).join('');
+
+        pairSelectorHtml = `
+          <div class="p-3 rounded-2xl bg-sky-50/90 border-2 border-sky-200 space-y-2.5">
+            <div class="text-xs font-extrabold text-sky-900 flex items-center gap-1.5">
+              <span>2️⃣ เลือกคู่ที่ตั้งฉากกันและเขียนสัญลักษณ์:</span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <div>
+                <label class="block text-[11px] font-bold text-slate-600 mb-1">เส้นที่ 1:</label>
+                <select onchange="updateKSelection(1, this.value)"
+                        class="w-full px-2.5 py-1.5 rounded-xl bg-white border-2 border-sky-300 text-xs font-extrabold text-slate-800 focus:outline-none focus:border-sky-500">
+                  ${options1}
+                </select>
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold text-slate-600 mb-1">เส้นที่ 2:</label>
+                <select onchange="updateKSelection(2, this.value)"
+                        class="w-full px-2.5 py-1.5 rounded-xl bg-white border-2 border-sky-300 text-xs font-extrabold text-slate-800 focus:outline-none focus:border-sky-500">
+                  ${options2}
+                </select>
+              </div>
+            </div>
+
+            <!-- กล่องแสดงสัญลักษณ์ทางคณิตศาสตร์แบบเรียลไทม์ -->
+            <div class="p-2.5 rounded-xl bg-white border border-sky-200 flex items-center justify-between">
+              <span class="text-xs font-bold text-slate-500">สัญลักษณ์ที่เขียนได้:</span>
+              <div class="text-lg font-extrabold text-indigo-700 flex items-center gap-1.5">
+                ${renderGeoSymbol(item1Obj.name, item1Obj.kind)}
+                <span class="text-rose-600 text-xl">⊥</span>
+                ${renderGeoSymbol(item2Obj.name, item2Obj.kind)}
+              </div>
+            </div>
+
+            <div class="text-[11px] text-slate-600 bg-white/80 px-2.5 py-1.5 rounded-xl border border-sky-100">
+              <b>เหตุผล:</b> เพราะตัดกันหรือบรรจบกันเป็น <b>มุมฉาก (90°)</b> พอดี
+            </div>
+          </div>
+        `;
+      } else if (state.kForm.answerType === 'not_perp') {
+        pairSelectorHtml = `
+          <div class="p-3 rounded-2xl bg-rose-50/90 border-2 border-rose-200 space-y-2">
+            <div class="text-xs font-extrabold text-rose-900">2️⃣ เหตุผลทางคณิตศาสตร์:</div>
+            <div class="text-xs text-slate-700 bg-white p-2.5 rounded-xl border border-rose-200 leading-relaxed">
+              เมื่อใช้ไม้ฉากตรวจสอบทุกจุดตัดและจุดมุมแล้ว พบว่า <b>ไม่มีคู่ใดทำมุมฉาก 90°</b> (มุมที่เกิดขึ้นเป็นมุมแหลมหรือมุมป้าน) จึงไม่มีคู่ที่ตั้งฉากกัน
+            </div>
+          </div>
+        `;
+      }
+
+      // กล่องคำใบ้
+      const hintHtml = state.kForm.showHint ? `
+        <div class="p-2.5 rounded-2xl bg-amber-50 border border-amber-300 text-xs text-amber-900 leading-relaxed">
+          💡 <b>คำใบ้สายลับ:</b> ${
+            card.isPerpendicular
+              ? `ลองนำมุมฉาก 90° ของไม้ฉากไปทาบที่ <b>${card.targetVertex.id}</b> แล้วหมุนขอบไม้ฉากให้ขนานกับ <b>${card.name1}</b> จะเห็นว่าอีกขอบทาบสนิทกับ <b>${card.name2}</b> พอดี`
+              : `ลองนำมุมฉาก 90° ของไม้ฉากไปทาบที่จุดตัด/จุดมุมทุกจุด จะพบว่ามุมกาง <b>${card.trueAngleDiff}°</b> ซึ่งไม่เท่ากับ 90°`
+          }
+        </div>
+      ` : '';
+
+      // กล่องเฉลยเมื่อตอบถูกแล้ว
+      const solvedBoxHtml = kSolved ? `
+        <div class="p-3 rounded-2xl bg-emerald-50 border-2 border-emerald-400 space-y-1.5">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-extrabold text-emerald-800 flex items-center gap-1">
+              <span>🎉</span> <span>ภารกิจความรู้ (K) สำเร็จแล้ว!</span>
+            </span>
+            <span class="text-[11px] font-extrabold px-2 py-0.5 rounded-full bg-emerald-200 text-emerald-900">+1 K</span>
+          </div>
+          <p class="text-xs text-emerald-950 leading-relaxed">${card.explanation}</p>
+        </div>
+      ` : '';
+
+      container.innerHTML = `
+        <!-- หัวข้อฝั่งขวา -->
+        <div class="flex items-center justify-between gap-2">
+          <span class="px-2.5 py-1 rounded-xl bg-amber-100 border border-amber-300 text-amber-900 text-xs font-extrabold">
+            🧠 ความรู้ & สัญลักษณ์ (K)
+          </span>
+          <button type="button" onclick="toggleHint()"
+                  class="game-btn px-2.5 py-1 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-300 text-amber-800 text-xs font-bold">
+            ${state.kForm.showHint ? '🙈 ซ่อนคำใบ้' : '💡 ขอคำใบ้'}
+          </button>
+        </div>
+
+        <!-- โจทย์ภารกิจ -->
+        <div class="p-3 rounded-2xl bg-gradient-to-br from-amber-50/80 to-orange-50/70 border border-amber-200">
+          <div class="text-[11px] font-extrabold text-amber-700 uppercase tracking-wide mb-0.5">
+            บัตรภารกิจ ${card.code} • หมวดหมู่ที่ ${card.type}
+          </div>
+          <p class="text-xs sm:text-sm font-bold text-slate-800 leading-snug">
+            จงใช้ไม้ฉากหรือโพรแทรกเตอร์ตรวจสอบภาพฝั่งซ้าย แล้วสรุปว่ามีคู่ที่ตั้งฉากกันหรือไม่ พร้อมระบุเหตุผลและสัญลักษณ์ให้ถูกต้อง
+          </p>
+        </div>
+
+        ${hintHtml}
+
+        <!-- ขั้นตอนที่ 1: เลือกตั้งฉาก / ไม่ตั้งฉาก -->
+        <div class="space-y-2">
+          <div class="text-xs font-extrabold text-slate-700">1️⃣ ผลการสำรวจด้วยเครื่องมือวัดมุม:</div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <button type="button" onclick="setKAnswerType('perp')"
+                    class="game-btn p-2.5 rounded-2xl border-2 text-left text-xs font-extrabold flex items-center gap-2 ${
+                      state.kForm.answerType === 'perp'
+                        ? 'bg-emerald-500 border-emerald-600 text-white shadow-sm'
+                        : 'bg-white hover:bg-emerald-50 border-slate-200 text-slate-700'
+                    }">
+              <span class="text-base">✅</span>
+              <span>มีคู่ที่ตั้งฉากกัน<br/><span class="text-[10px] font-medium opacity-90">(ทำมุมฉาก 90°)</span></span>
+            </button>
+
+            <button type="button" onclick="setKAnswerType('not_perp')"
+                    class="game-btn p-2.5 rounded-2xl border-2 text-left text-xs font-extrabold flex items-center gap-2 ${
+                      state.kForm.answerType === 'not_perp'
+                        ? 'bg-rose-500 border-rose-600 text-white shadow-sm'
+                        : 'bg-white hover:bg-rose-50 border-slate-200 text-slate-700'
+                    }">
+              <span class="text-base">❌</span>
+              <span>ไม่มีคู่ที่ตั้งฉากกัน<br/><span class="text-[10px] font-medium opacity-90">(ไม่ทำมุมฉาก 90°)</span></span>
+            </button>
+          </div>
+        </div>
+
+        <!-- ขั้นตอนที่ 2: เลือกคู่เส้นและเหตุผล -->
+        ${pairSelectorHtml}
+
+        <!-- กล่องเฉลยเมื่อผ่านแล้ว -->
+        ${solvedBoxHtml}
+
+        <!-- ปุ่มส่งคำตอบและไปข้อถัดไป -->
+        <div class="pt-1 flex flex-wrap items-center gap-2">
+          <button type="button" onclick="submitKAnswer()"
+                  class="game-btn flex-1 py-2.5 px-4 rounded-2xl bg-gradient-to-r from-sky-500 to-indigo-600 hover:from-sky-600 hover:to-indigo-700 text-white font-extrabold text-xs sm:text-sm shadow-md">
+            ✨ ตรวจคำตอบความรู้ (K)
+          </button>
+
+          <button type="button" onclick="nextCard()"
+                  class="game-btn py-2.5 px-3.5 rounded-2xl bg-amber-300 hover:bg-amber-400 border-2 border-amber-400 text-slate-900 font-extrabold text-xs sm:text-sm">
+            ข้อถัดไป ➡️
+          </button>
+        </div>
+      `;
+    }
+
+    /* ============================================================================
+       11. เริ่มต้นทำงาน (INITIALIZATION)
+       ============================================================================ */
+    function renderAll() {
+      renderHeaderAndTabs();
+      updateToolSwitcherUI();
+      updateOverlayButton();
+      renderStage();
+      renderRightPanel();
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      loadProgress();
+      selectCard(0, true);
+    });
+  </script>
+</body>
+</html>
